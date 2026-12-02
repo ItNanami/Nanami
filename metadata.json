@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Đế Tinh Quang Não",
+  "description": "Bản đồ chiến lược 3 tầng, quản lý hồ sơ nhân vật EABO, mạng lưới quan hệ và tư liệu thế giới Đế Quốc Tinh Tế.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

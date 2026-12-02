@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #060912;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080d1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -280;
+  }
+}
+
+.hyperlane-flow {
+  stroke-dasharray: 7 6;
+  animation: flowDash 24s linear infinite;
+}
+
+.hyperlane-danger-flow {
+  stroke-dasharray: 5 5;
+  animation: flowDash 14s linear infinite;
+}
+
+/* Smooth camera interpolation for button zoom, recenter, and sidebar reflow */
+.map-camera-smooth {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Outgoing spatial map layer transition (pure CSS transition driven by active class) */
+.map-layer-exit-base {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 280ms ease-out;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.map-layer-exit-dive {
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1.22);
+  filter: blur(2px);
+}
+
+.map-layer-exit-ascend {
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.84);
+  filter: blur(1.5px);
+}
+
+.map-layer-exit-lateral {
+  opacity: 0;
+  transform: translate3d(-36px, 0, 0) scale(0.96);
+  filter: blur(1px);
+}
+
+/* Incoming spatial map layer entry animations (zero-flicker with `both` fill mode) */
+@keyframes mapLayerEnterDive {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.86);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes mapLayerEnterAscend {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.16);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes mapLayerEnterLateral {
+  0% {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0) scale(0.97);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.map-layer-enter-dive {
+  animation: mapLayerEnterDive 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.map-layer-enter-ascend {
+  animation: mapLayerEnterAscend 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.map-layer-enter-lateral {
+  animation: mapLayerEnterLateral 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Subtle tactical focus ring during spatial layer jump */
+@keyframes mapDepthPulseDive {
+  0% {
+    opacity: 0.38;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+@keyframes mapDepthPulseAscend {
+  0% {
+    opacity: 0.34;
+    transform: translate(-50%, -50%) scale(1.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+}
+
+.map-depth-pulse-dive {
+  animation: mapDepthPulseDive 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.map-depth-pulse-ascend {
+  animation: mapDepthPulseAscend 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle staggered node settle inside entering layers */
+@keyframes mapNodeSettle {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.map-node-settle {
+  animation: mapNodeSettle 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Smooth breadcrumb item reveal */
+@keyframes mapCrumbReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(-8px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.map-crumb-enter {
+  animation: mapCrumbReveal 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 2D Architectural Floorplan spatial entrance */
+@keyframes floorplanDiveIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.floorplan-enter {
+  animation: floorplanDiveIn 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Smooth inspector drawer slide-in */
+@keyframes drawerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.map-drawer-enter {
+  animation: drawerSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Lightweight GPU-composited UI transitions (transform + opacity only — zero backdrop-filter) */
+@keyframes dockSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dock-slide-up {
+  animation: dockSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes popoverPopUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.popover-pop-up {
+  animation: popoverPopUp 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes tabContentFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-content-fade {
+  animation: tabContentFade 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.toast-slide-in {
+  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes bottomSheetEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bottom-sheet-enter {
+  animation: bottomSheetEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.touch-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hyperlane-flow,
+  .hyperlane-danger-flow,
+  .map-layer-enter-dive,
+  .map-layer-enter-ascend,
+  .map-layer-enter-lateral,
+  .map-depth-pulse-dive,
+  .map-depth-pulse-ascend,
+  .map-node-settle,
+  .map-crumb-enter,
+  .floorplan-enter,
+  .map-drawer-enter,
+  .dock-slide-up,
+  .popover-pop-up,
+  .tab-content-fade,
+  .toast-slide-in,
+  .bottom-sheet-enter {
+    animation: none !important;
+  }
+
+  .map-camera-smooth,
+  .map-layer-exit-base {
+    transition-duration: 0.01ms !important;
+  }
+}

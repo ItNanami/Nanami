@@ -1,0 +1,2926 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ĐẾ TINH QUANG NÃO // Bản Đồ Chiến Lược & Hồ Sơ EABO</title>
+<style>
+  :root {
+    --bg-void: #040711;
+    --bg-panel: rgba(10, 17, 34, 0.88);
+    --bg-card: rgba(16, 26, 52, 0.78);
+    --bg-input: rgba(7, 12, 26, 0.92);
+    --border-dim: rgba(56, 189, 248, 0.22);
+    --border-bright: rgba(56, 189, 248, 0.58);
+    --cyan: #38bdf8;
+    --cyan-glow: #00f0ff;
+    --gold: #f5c542;
+    --crimson: #ff3358;
+    --purple: #b84dff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --pink: #f472b6;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-mono: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    background: var(--bg-void);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Subtle Scanlines */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(5, 10, 20, 0.6); }
+  ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+  /* Layout Shell */
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* Top Optical Header */
+  .top-bar {
+    height: 58px;
+    background: linear-gradient(90deg, rgba(6, 12, 26, 0.98), rgba(12, 22, 46, 0.95));
+    border-bottom: 1px solid var(--border-bright);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .brand-sigil {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--cyan-glow);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    background: radial-gradient(circle, rgba(0,240,255,0.22), transparent);
+    box-shadow: 0 0 12px rgba(0,240,255,0.35);
+    font-size: 17px;
+  }
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--cyan-glow);
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.8px;
+    font-family: var(--font-mono);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    background: rgba(4, 8, 18, 0.7);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border-dim);
+  }
+  .nav-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--text-main); background: rgba(56, 189, 248, 0.1); }
+  .nav-tab.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--cyan);
+    color: var(--cyan-glow);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border-dim);
+    background: rgba(16, 28, 56, 0.85);
+    color: var(--text-main);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); color: #fff; }
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(56, 189, 248, 0.2));
+    border-color: var(--cyan);
+    color: var(--cyan-glow);
+  }
+  .btn-primary:hover { box-shadow: 0 0 14px rgba(0, 240, 255, 0.35); background: rgba(14, 165, 233, 0.45); }
+  .btn-gold {
+    border-color: rgba(245, 197, 66, 0.6);
+    background: rgba(245, 197, 66, 0.12);
+    color: var(--gold);
+  }
+  .btn-gold:hover { background: rgba(245, 197, 66, 0.25); }
+  .btn-danger {
+    border-color: rgba(255, 51, 88, 0.55);
+    background: rgba(255, 51, 88, 0.12);
+    color: #ff6b85;
+  }
+  .btn-danger:hover { background: rgba(255, 51, 88, 0.26); color: #fff; }
+  .btn-gm-active {
+    border-color: var(--purple);
+    background: rgba(184, 77, 255, 0.2);
+    color: #e9b3ff;
+    box-shadow: 0 0 12px rgba(184, 77, 255, 0.35);
+  }
+  .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+  /* Chronos Mini Pill */
+  .chronos-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(6, 12, 26, 0.9);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .chronos-pill:hover { border-color: var(--gold); }
+
+  /* Main Views */
+  .view-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: none;
+  }
+  .view-container.active { display: flex; }
+
+  /* ================= MAP VIEW ================= */
+  .map-sidebar {
+    width: 295px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-dim);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+    transition: margin-left 0.25s ease;
+  }
+  .map-sidebar.collapsed { margin-left: -295px; }
+  .sidebar-section {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* Tree Navigation */
+  .tree-list {
+    max-height: 230px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tree-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+  .tree-item:hover { background: rgba(56, 189, 248, 0.1); color: var(--text-main); }
+  .tree-item.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--cyan-glow);
+    font-weight: 600;
+  }
+  .tree-indent-1 { padding-left: 8px; font-weight: 600; }
+  .tree-indent-2 { padding-left: 20px; font-size: 11.5px; }
+  .tree-indent-3 { padding-left: 34px; font-size: 11px; color: var(--text-dim); }
+  .badge-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--cyan);
+  }
+
+  /* Draggable Roster List in Sidebar */
+  .sidebar-chars {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .drag-char-card {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 9px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 7px;
+    cursor: grab;
+    transition: all 0.18s;
+  }
+  .drag-char-card:hover {
+    border-color: var(--cyan);
+    transform: translateX(2px);
+    background: rgba(24, 40, 78, 0.85);
+  }
+  .drag-char-card:active { cursor: grabbing; }
+  .mini-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #101b38;
+    border: 2px solid var(--cyan);
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 12px; color: var(--cyan);
+    overflow: hidden;
+  }
+  .mini-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Map Viewport */
+  .map-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #09132b 0%, #03060f 100%);
+    cursor: grab;
+  }
+  .map-viewport.grabbing { cursor: grabbing; }
+  .map-viewport.adding-pin { cursor: crosshair !important; }
+
+  .map-stage {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1600px;
+    height: 1000px;
+    transform-origin: 0 0;
+  }
+
+  /* Map Breadcrumb Top Overlay */
+  .map-hud-top {
+    position: absolute;
+    top: 12px; left: 12px; right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 15;
+    gap: 10px;
+  }
+  .breadcrumb-bar {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-bright);
+    padding: 7px 12px;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  .crumb-btn {
+    background: transparent; border: none;
+    color: var(--text-muted);
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; padding: 2px 5px; border-radius: 4px;
+  }
+  .crumb-btn:hover { color: var(--cyan-glow); background: rgba(56,189,248,0.12); }
+  .crumb-btn.current { color: var(--cyan-glow); cursor: default; }
+  .crumb-sep { color: var(--text-dim); font-size: 12px; }
+
+  .filter-pills {
+    pointer-events: auto;
+    display: flex; gap: 6px; flex-wrap: wrap;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    padding: 6px 10px;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    align-items: center;
+  }
+
+  /* Map Controls Bottom Overlay */
+  .map-hud-bottom {
+    position: absolute;
+    bottom: 14px; left: 14px;
+    display: flex; gap: 8px; align-items: center;
+    z-index: 15;
+    flex-wrap: wrap;
+  }
+  .tool-group {
+    display: flex; gap: 4px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    padding: 5px;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+  }
+  .legend-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    display: flex; gap: 12px; align-items: center;
+    color: var(--text-muted);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+  /* Map SVG Layer */
+  .map-svg {
+    position: absolute;
+    inset: 0;
+    width: 1600px;
+    height: 1000px;
+    pointer-events: none;
+  }
+  .hyperlane {
+    stroke: rgba(56, 189, 248, 0.28);
+    stroke-width: 2;
+    stroke-dasharray: 8 6;
+    fill: none;
+    animation: flowDash 24s linear infinite;
+  }
+  .hyperlane-danger {
+    stroke: rgba(255, 51, 88, 0.38);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    fill: none;
+    animation: flowDash 14s linear infinite;
+  }
+  @keyframes flowDash {
+    to { stroke-dashoffset: -300; }
+  }
+
+  /* Map Nodes */
+  .map-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.15s ease;
+  }
+  .map-node:hover { z-index: 12; transform: translate(-50%, -50%) scale(1.06); }
+  .map-node.selected { z-index: 13; }
+  .map-node.drop-hover .node-core {
+    box-shadow: 0 0 28px var(--cyan-glow), inset 0 0 18px var(--cyan-glow) !important;
+    transform: scale(1.18);
+  }
+
+  .node-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .node-aura {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.35;
+    animation: pulseAura 3.5s ease-in-out infinite;
+  }
+  @keyframes pulseAura {
+    0%, 100% { transform: scale(1); opacity: 0.28; }
+    50% { transform: scale(1.18); opacity: 0.55; }
+  }
+  .node-core {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.22), rgba(10, 18, 38, 0.94) 70%);
+    border: 2px solid var(--cyan);
+    display: grid; place-items: center;
+    font-size: 24px;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .map-node.layer-planet .node-core { width: 76px; height: 76px; font-size: 32px; }
+  .map-node.layer-facility .node-core { width: 52px; height: 52px; font-size: 22px; border-radius: 14px; }
+  .map-node.selected .node-core {
+    box-shadow: 0 0 25px var(--cyan-glow), 0 0 0 4px rgba(0, 240, 255, 0.25);
+  }
+
+  .node-sub-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: #09132a;
+    border: 1px solid var(--cyan);
+    color: var(--cyan-glow);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+  }
+
+  .node-label-box {
+    margin-top: 6px;
+    background: rgba(6, 11, 24, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 3px 9px;
+    border-radius: 6px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    max-width: 190px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  .node-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .node-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Character Clusters floating on Node */
+  .node-char-cluster {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    padding: 2px 6px;
+    background: rgba(8, 14, 30, 0.88);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .cluster-pic {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cyan);
+    background: #132043;
+    margin-left: -6px;
+    overflow: hidden;
+    display: grid; place-items: center;
+    font-size: 9px; font-weight: 700; color: #fff;
+  }
+  .cluster-pic:first-child { margin-left: 0; }
+  .cluster-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .cluster-more {
+    margin-left: 5px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--cyan-glow);
+    font-weight: 700;
+  }
+
+  /* Right Location Drawer */
+  .location-drawer {
+    width: 390px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-bright);
+    display: flex;
+    flex-direction: column;
+    z-index: 25;
+    backdrop-filter: blur(12px);
+    box-shadow: -8px 0 30px rgba(0,0,0,0.6);
+    transition: margin-right 0.25s ease;
+  }
+  .location-drawer.hidden { margin-right: -392px; }
+  .drawer-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-dim);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    background: linear-gradient(180deg, rgba(16, 30, 62, 0.75), transparent);
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .info-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+  .info-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* Tags & Caste Pills */
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 5px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .tag-safe { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
+  .tag-semi { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+  .tag-lawless { background: rgba(249, 115, 22, 0.18); color: #fb923c; border-color: rgba(249, 115, 22, 0.45); }
+  .tag-red { background: rgba(255, 51, 88, 0.18); color: #ff6b85; border-color: rgba(255, 51, 88, 0.5); }
+
+  .caste-Enigma { background: rgba(245, 197, 66, 0.18); color: #fde047; border-color: rgba(245, 197, 66, 0.6); }
+  .caste-Alpha { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+  .caste-Beta { background: rgba(20, 184, 166, 0.18); color: #5eead4; border-color: rgba(20, 184, 166, 0.5); }
+  .caste-Omega { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.5); }
+  .caste-Zerg { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.6); }
+  .caste-None { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.4); }
+
+  /* Character Cards in Drawer & Roster */
+  .char-row-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px;
+    background: rgba(8, 15, 32, 0.85);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    transition: all 0.18s;
+  }
+  .char-row-card:hover { border-color: var(--cyan); background: rgba(15, 28, 58, 0.9); }
+
+  /* ================= ROSTER VIEW ================= */
+  .page-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 26px;
+    background: radial-gradient(circle at top right, rgba(18, 35, 75, 0.4), var(--bg-void) 60%);
+  }
+  .toolbar-row {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+  }
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .roster-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .roster-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .roster-card-top {
+    display: flex; gap: 12px; align-items: center;
+  }
+  .avatar-lg {
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    border: 2px solid var(--cyan);
+    background: #0c1631;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    font-size: 20px; font-weight: 700; color: var(--cyan);
+  }
+  .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ================= RELATIONSHIP WEB VIEW ================= */
+  .rel-canvas-wrap {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at center, #0a142e 0%, #040711 100%);
+    overflow: hidden;
+  }
+  .rel-sidebar {
+    width: 340px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-dim);
+    padding: 14px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  /* ================= FACTIONS & LORE VIEW ================= */
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .faction-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  /* ================= FORM CONTROLS & MODALS ================= */
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-dim);
+    color: var(--text-main);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--cyan-glow);
+    box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.14);
+  }
+  textarea { resize: vertical; min-height: 68px; line-height: 1.45; }
+  label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+  .col-span-2 { grid-column: span 2; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(2, 5, 14, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 880px;
+    max-height: 92vh;
+    background: #0a1226;
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 30px rgba(56, 189, 248, 0.16);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-box.sm { max-width: 540px; }
+  .modal-header {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border-dim);
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(15, 26, 54, 0.9);
+  }
+  .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px;
+  }
+  .modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-dim);
+    display: flex; justify-content: flex-end; gap: 8px;
+    background: rgba(8, 14, 30, 0.9);
+  }
+
+  /* Modal Internal Tabs */
+  .sub-tabs {
+    display: flex; gap: 6px; border-bottom: 1px solid var(--border-dim);
+    margin-bottom: 14px; padding-bottom: 8px; flex-wrap: wrap;
+  }
+  .sub-tab {
+    background: rgba(16, 26, 52, 0.6);
+    border: 1px solid var(--border-dim);
+    color: var(--text-muted);
+    padding: 5px 11px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .sub-tab.active {
+    border-color: var(--cyan);
+    color: var(--cyan-glow);
+    background: rgba(56, 189, 248, 0.18);
+  }
+
+  /* Profile Dossier Layout */
+  .dossier-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+  }
+  .avatar-uploader {
+    width: 170px; height: 170px;
+    margin: 0 auto 10px;
+    border-radius: 14px;
+    border: 2px dashed var(--cyan);
+    background: #070e20;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .avatar-uploader img { width: 100%; height: 100%; object-fit: cover; }
+  .stat-row {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.08);
+    font-size: 12px;
+  }
+  .stat-row:last-child { border-bottom: none; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: rgba(10, 20, 44, 0.96);
+    border: 1px solid var(--cyan-glow);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+    z-index: 2000;
+    opacity: 0; transform: translateY(12px);
+    transition: all 0.25s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .dossier-layout { grid-template-columns: 1fr; }
+    .map-sidebar { position: absolute; height: 100%; }
+    .location-drawer { position: absolute; right: 0; height: 100%; width: 92vw; }
+    .form-grid { grid-template-columns: 1fr; }
+    .col-span-2 { grid-column: span 1; }
+    .brand-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP OPTICAL BAR -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-sigil">✦</div>
+      <div>
+        <div class="brand-title">Đế Tinh Quang Não</div>
+        <div class="brand-sub">STAR EMPIRE // EABO TACTICAL ATLAS</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-view="map" onclick="switchView('map')">🗺️ Bản đồ Đa tầng</button>
+      <button class="nav-tab" data-view="roster" onclick="switchView('roster')">👥 Hồ sơ Nhân vật</button>
+      <button class="nav-tab" data-view="relations" onclick="switchView('relations')">🕸️ Mạng lưới Quan hệ</button>
+      <button class="nav-tab" data-view="factions" onclick="switchView('factions')">⚔️ Thế lực & Tư liệu</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="chronos-pill" onclick="openChronosModal()" title="Quản lý Thời gian & Khí vận 1D10">
+        <span id="hud-chronos">Ngày 1 · Xuân · Sáng</span>
+        <span style="color:var(--gold)" id="hud-fortune">🎲 1D10</span>
+      </div>
+      <button class="btn" id="btn-gm-toggle" onclick="toggleGmMode()" title="Bật/Tắt chế độ soi thân phận ngụy trang và bí mật">
+        👁️ Công khai
+      </button>
+      <button class="btn btn-primary" onclick="openCharEditor()">➕ Thêm Nhân vật</button>
+      <button class="btn" onclick="openIOModal()">💾 Dữ liệu</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: INTERACTIVE MULTI-LAYER MAP -->
+  <main class="view-container active" id="view-map">
+    <!-- Left Tree & Draggable Roster -->
+    <aside class="map-sidebar" id="map-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">
+          <span>🌐 Cấu trúc 3 Tầng Bản đồ</span>
+          <button class="btn btn-sm" onclick="navigateToLayer(null)">Thiên hà</button>
+        </div>
+        <div class="tree-list" id="map-tree-list"></div>
+      </div>
+      <div class="sidebar-section" style="padding-bottom:6px; border-bottom:none;">
+        <div class="sidebar-title">
+          <span>📍 Kéo thả Nhân vật vào Map</span>
+          <span class="badge-count" id="sidebar-char-count">0</span>
+        </div>
+        <input type="text" id="sidebar-char-search" placeholder="Tìm nhanh nhân vật..." oninput="renderSidebarChars()">
+      </div>
+      <div class="sidebar-chars" id="sidebar-chars"></div>
+    </aside>
+
+    <!-- Center Map Canvas -->
+    <section class="map-viewport" id="map-viewport">
+      <div class="map-hud-top">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn" onclick="toggleSidebar()" title="Ẩn/Hiện danh sách bên trái">☰</button>
+          <div class="breadcrumb-bar" id="map-breadcrumbs"></div>
+        </div>
+        <div class="filter-pills">
+          <select id="map-faction-filter" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderMap()">
+            <option value="">Tất cả Thế lực</option>
+          </select>
+          <label style="display:flex; align-items:center; gap:5px; margin:0; cursor:pointer; font-size:11.5px; color:var(--text-main);">
+            <input type="checkbox" id="toggle-show-chars" checked onchange="renderMap()" style="width:auto;"> Hiện Nhân vật
+          </label>
+          <label style="display:flex; align-items:center; gap:5px; margin:0; cursor:pointer; font-size:11.5px; color:var(--text-main);">
+            <input type="checkbox" id="toggle-drag-nodes" onchange="renderMap()" style="width:auto;"> Sắp xếp Node
+          </label>
+        </div>
+      </div>
+
+      <div class="map-stage" id="map-stage">
+        <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000"></svg>
+        <div id="map-nodes-layer"></div>
+      </div>
+
+      <div class="map-hud-bottom">
+        <div class="tool-group">
+          <button class="btn btn-sm" onclick="zoomMap(1.2)">➕</button>
+          <button class="btn btn-sm" onclick="zoomMap(0.82)">➖</button>
+          <button class="btn btn-sm" onclick="resetCamera()">⌖ Căn giữa</button>
+        </div>
+        <div class="tool-group">
+          <button class="btn btn-sm btn-primary" id="btn-add-loc-mode" onclick="toggleAddLocMode()">📍+ Thêm Địa danh ở Tầng này</button>
+        </div>
+        <div class="legend-box">
+          <span><span class="dot" style="background:#10b981;"></span>An toàn</span>
+          <span><span class="dot" style="background:#f59e0b;"></span>Bán an toàn</span>
+          <span><span class="dot" style="background:#f97316;"></span>Vô pháp / Ngầm</span>
+          <span><span class="dot" style="background:#ff3358;"></span>Vùng Đỏ Trùng Tộc</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Location Inspector Drawer -->
+    <aside class="location-drawer hidden" id="location-drawer">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size:10px; font-family:var(--font-mono); color:var(--cyan);" id="drawer-layer-label">TẦNG 1</div>
+          <h3 style="font-size:17px; color:#fff; margin:2px 0;" id="drawer-loc-name">Tên Địa danh</h3>
+          <div style="font-size:11.5px; color:var(--text-muted);" id="drawer-loc-sub"></div>
+        </div>
+        <button class="btn btn-sm" onclick="closeDrawer()">✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </main>
+
+  <!-- VIEW 2: CHARACTER ROSTER -->
+  <main class="view-container" id="view-roster">
+    <div class="page-scroll">
+      <div class="toolbar-row">
+        <input type="text" id="roster-search" placeholder="🔍 Tìm tên, bí danh, mùi hương, cơ giáp..." style="max-width:260px;" oninput="renderRoster()">
+        <select id="roster-filter-faction" style="max-width:210px;" onchange="renderRoster()"><option value="">Tất cả Thế lực</option></select>
+        <select id="roster-filter-caste" style="max-width:170px;" onchange="renderRoster()">
+          <option value="">Tất cả Giới tính EABO</option>
+          <option value="Enigma">Enigma</option>
+          <option value="Alpha">Alpha</option>
+          <option value="Beta">Beta</option>
+          <option value="Omega">Omega</option>
+          <option value="Chưa phân hóa">Chưa phân hóa (&lt;18)</option>
+          <option value="Trùng Tộc Cao Cấp">Trùng Tộc Cao Cấp (GM)</option>
+          <option value="Trùng Vương">Trùng Vương (GM)</option>
+        </select>
+        <select id="roster-filter-loc" style="max-width:220px;" onchange="renderRoster()"><option value="">Tất cả Vị trí</option></select>
+        <div style="margin-left:auto; font-size:12px; color:var(--text-muted);">
+          Tổng số: <strong id="roster-total" style="color:var(--cyan-glow);">0</strong> hồ sơ
+        </div>
+      </div>
+      <div class="roster-grid" id="roster-grid"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: RELATIONSHIP WEB -->
+  <main class="view-container" id="view-relations">
+    <div class="rel-canvas-wrap" id="rel-canvas-wrap">
+      <div style="position:absolute; top:12px; left:12px; z-index:10; display:flex; gap:8px; flex-wrap:wrap; background:var(--bg-panel); padding:8px 12px; border-radius:8px; border:1px solid var(--border-dim);">
+        <span style="font-size:12px; font-weight:700; color:var(--cyan);">🕸️ Sơ đồ Mối quan hệ (Kéo thả node để sắp xếp)</span>
+        <select id="rel-filter-type" style="width:auto; padding:3px 8px; font-size:11.5px;" onchange="renderRelGraph()">
+          <option value="">Tất cả loại quan hệ</option>
+          <option value="Hôn ước / Liên hôn">Hôn ước / Liên hôn</option>
+          <option value="Tình cảm / Tri kỷ">Tình cảm / Tri kỷ</option>
+          <option value="Đánh dấu Tạm thời">Đánh dấu Tạm thời</option>
+          <option value="Đánh dấu Vĩnh viễn">Đánh dấu Vĩnh viễn</option>
+          <option value="Đồng đội / Đồng minh">Đồng đội / Đồng minh</option>
+          <option value="Đối thủ / Thù địch">Đối thủ / Thù địch</option>
+          <option value="Bí mật / Thao túng">Bí mật / Thao túng</option>
+        </select>
+        <button class="btn btn-sm" onclick="resetRelLayout()">↻ Xếp lại vòng tròn</button>
+      </div>
+      <svg id="rel-svg" width="100%" height="100%" style="display:block;"></svg>
+    </div>
+    <aside class="rel-sidebar" id="rel-sidebar">
+      <div class="sidebar-title">Chi tiết Liên kết & Phân tích</div>
+      <div id="rel-inspector" style="font-size:12.5px; color:var(--text-muted);">
+        Nhấp vào một nhân vật hoặc đường nối trên sơ đồ để xem chi tiết mối quan hệ, mức độ tình cảm (5 Giai đoạn) và phản ứng sinh học Pheromone.
+      </div>
+      <div class="info-box" style="margin-top:auto;">
+        <div class="info-label">Chú giải Đường nối</div>
+        <div style="display:flex; flex-direction:column; gap:5px; font-size:11.5px;">
+          <div><span class="dot" style="background:#f5c542;"></span>Hôn ước / Liên hôn Chính trị</div>
+          <div><span class="dot" style="background:#f472b6;"></span>Tình cảm / Đánh dấu Sinh học</div>
+          <div><span class="dot" style="background:#38bdf8;"></span>Đồng đội / Đồng minh / Cấp trên</div>
+          <div><span class="dot" style="background:#ff3358;"></span>Kẻ thù / Cạnh tranh / Bài xích</div>
+          <div><span class="dot" style="background:#b84dff;"></span>Bí mật / Theo dõi / Trùng tộc</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- VIEW 4: FACTIONS & WORLD LORE -->
+  <main class="view-container" id="view-factions">
+    <div class="page-scroll">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; color:var(--cyan-glow);">⚔️ Các Thế Lực Đế Quốc Tinh Tế</h2>
+          <p style="font-size:12px; color:var(--text-muted);">Quản lý gia tộc, học viện, quân đội, phe ngầm và Trùng tộc</p>
+        </div>
+        <button class="btn btn-primary" onclick="openFactionModal()">➕ Thêm Thế lực mới</button>
+      </div>
+      <div class="faction-grid" id="faction-grid"></div>
+
+      <h2 style="font-size:17px; color:var(--gold); margin:18px 0 10px;">📖 Tư liệu Vũ trụ & Quy chuẩn Thế giới (Iceberg Codex)</h2>
+      <div class="faction-grid">
+        <div class="info-box">
+          <div class="info-label">Hệ sinh thái EABO & Phân hóa</div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.55;">
+            • <strong>Dưới 18 tuổi:</strong> Sống như Beta, tuyến thể chưa phát triển.<br>
+            • <strong>18 tuổi (Thức tỉnh):</strong> Phân hóa thành Alpha, Beta, Omega. Cá biệt có <strong>Phân hóa muộn (20-25 tuổi)</strong> cực kỳ nguy hiểm.<br>
+            • <strong>Enigma:</strong> Huyền thoại tối thượng, có thể nghiền nát tuyến thể Alpha và cưỡng ép chuyển hóa thành Omega của mình.<br>
+            • <strong>Nghịch lý Sinh học:</strong> Omega vai u thịt bắp mùi ngọt, hoặc Alpha/Enigma mảnh mai ốm yếu áp chế cả chiến trường.<br>
+            • <strong>Đánh dấu:</strong> Tạm thời (cắt cơn phát tình/mẫn cảm 3-7 ngày) vs Vĩnh viễn (Khế ước linh hồn; một người chết, người kia sụp đổ tuyến thể vĩnh viễn).
+          </p>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Tinh thần lực & Cơ giáp (Áp súc Không gian)</div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.55;">
+            • <strong>Phân cấp Tinh thần lực:</strong> F → S, SS, SSS. Dùng quá giới hạn sẽ kích hoạt <em>Hội chứng Bạo động Tinh thần</em>.<br>
+            • <strong>Cơ giáp:</strong> C & B (Đại trà), A (Tinh nhuệ), <strong>S-tier (Công nghệ Áp súc Không gian</strong> — thu nhỏ thành nhẫn, chìa khóa, mặt dây chuyền), Thần cấp SS/SSS (Thất truyền).<br>
+            • <strong>Nút thắt Cộng hưởng:</strong> SSS lái cơ giáp C sẽ làm nổ mạch cơ giáp; người yếu kết nối cơ giáp S sẽ xuất huyết não tử vong.
+          </p>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Hệ thống Đào tạo & Thang Tình cảm</div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.55;">
+            • <strong>4 Khoa Quân sự:</strong> Chỉ Huy (Sa bàn), Cơ Giáp (Tiền phong), Chế Tạo (Kỹ thuật Beta), Hỗ Trợ & Y tế.<br>
+            • <strong>Thang Tình cảm 5 Giai đoạn:</strong><br>
+            1. Lịch thiệp Xa cách → 2. Dò xét & Thử thách → 3. Giằng xé & Kéo đẩy → 4. Thói quen & Đồng minh → 5. Tri kỷ Trăm năm (Tôn trọng tự do tuyệt đối).
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL: CHARACTER DOSSIER VIEWER -->
+<div class="modal-backdrop" id="modal-dossier">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:16px;">🪪</span>
+        <div>
+          <div style="font-size:15px; font-weight:700; color:#fff;" id="dossier-title">Hồ sơ Nhân vật</div>
+          <div style="font-size:11px; color:var(--cyan);" id="dossier-subtitle"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary btn-sm" id="dossier-btn-edit">✏️ Chỉnh sửa Hồ sơ</button>
+        <button class="btn btn-sm" onclick="closeModal('modal-dossier')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="dossier-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: CHARACTER CREATOR / EDITOR -->
+<div class="modal-backdrop" id="modal-char">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:15px; color:var(--cyan-glow);" id="char-modal-title">➕ Khởi tạo Hồ sơ Nhân vật</h3>
+      <button class="btn btn-sm" onclick="closeModal('modal-char')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="dossier-layout">
+        <!-- Left Avatar & Quick Summary -->
+        <div>
+          <div class="avatar-uploader" id="char-avatar-preview">
+            <span style="font-size:32px; color:var(--text-dim);">👤</span>
+          </div>
+          <input type="file" id="char-avatar-file" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="btn btn-primary btn-sm" style="justify-content:center;" onclick="document.getElementById('char-avatar-file').click()">📷 Tải ảnh đại diện (Tự nén)</button>
+            <input type="text" id="char-avatar-url" placeholder="Hoặc dán URL ảnh..." oninput="previewAvatarUrl()">
+            <button class="btn btn-sm" style="justify-content:center;" onclick="clearAvatar()">🗑️ Xóa ảnh</button>
+          </div>
+          <div class="info-box" style="margin-top:12px;">
+            <div class="info-label">Gợi ý Đặt tên Đế quốc</div>
+            <p style="font-size:11px; color:var(--text-muted); line-height:1.45;">
+              Sử dụng tên phương Tây / Pháp / Đức / Hy Lạp (VD: <em>Élodie Lavigne, Xavier Thibaut, Reinhardt, Cécile Poirot</em>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 4-Tab Editor -->
+        <div>
+          <div class="sub-tabs">
+            <button class="sub-tab active" onclick="switchCharTab(0, this)">1. Cơ bản & Vị trí</button>
+            <button class="sub-tab" onclick="switchCharTab(1, this)">2. Sinh lý EABO & Ngụy trang</button>
+            <button class="sub-tab" onclick="switchCharTab(2, this)">3. Tinh thần lực & Cơ giáp</button>
+            <button class="sub-tab" onclick="switchCharTab(3, this)">4. Tâm lý & Mối quan hệ</button>
+          </div>
+
+          <!-- TAB 0: BASIC -->
+          <div class="char-tab-pane" id="char-tab-0">
+            <div class="form-grid">
+              <div>
+                <label>Tên đầy đủ *</label>
+                <input type="text" id="f-name" placeholder="VD: Élodie Lavigne">
+              </div>
+              <div>
+                <label>Bí danh / Đấu danh (nếu có)</label>
+                <input type="text" id="f-alias" placeholder="VD: Iron Hound (Trường đấu ngầm)">
+              </div>
+              <div>
+                <label>Tuổi</label>
+                <input type="number" id="f-age" value="20" min="1" max="300">
+              </div>
+              <div>
+                <label>Giới tính Hình thể (Nam/Nữ)</label>
+                <select id="f-bodySex">
+                  <option value="Nam">Nam</option>
+                  <option value="Nữ">Nữ</option>
+                  <option value="Phi nhị nguyên / Khác">Phi nhị nguyên / Khác</option>
+                </select>
+              </div>
+              <div>
+                <label>Thế lực trực thuộc</label>
+                <select id="f-faction"></select>
+              </div>
+              <div>
+                <label>Chức vụ / Cấp bậc / Ngành</label>
+                <input type="text" id="f-rank" placeholder="VD: Học viên Năm 3 / Đại tá Hạm đội">
+              </div>
+              <div>
+                <label>Khoa / Ban trực thuộc</label>
+                <select id="f-dept">
+                  <option value="Không thuộc Học viện">Không thuộc Học viện</option>
+                  <option value="Khoa Chỉ Huy">Khoa Chỉ Huy (Quân sự)</option>
+                  <option value="Khoa Cơ Giáp">Khoa Cơ Giáp (Quân sự)</option>
+                  <option value="Khoa Chế Tạo">Khoa Chế Tạo (Quân sự)</option>
+                  <option value="Khoa Hỗ Trợ & Y Tế">Khoa Hỗ Trợ & Y Tế (Quân sự)</option>
+                  <option value="Khối Văn Hóa">Khối Văn Hóa (Dân sự)</option>
+                  <option value="Quân đội Tiền tuyến">Quân đội Tiền tuyến</option>
+                  <option value="Hoàng thất & Chính trị">Hoàng thất & Chính trị</option>
+                  <option value="Chợ Đen & Trường Đấu">Chợ Đen & Trường Đấu</option>
+                  <option value="Dân sự / Giải trí / Streamer">Dân sự / Giải trí / Streamer</option>
+                </select>
+              </div>
+              <div>
+                <label>Vị trí Hiện tại trên Bản đồ</label>
+                <select id="f-location"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 1: EABO PHYSIOLOGY -->
+          <div class="char-tab-pane" id="char-tab-1" style="display:none;">
+            <div class="form-grid">
+              <div>
+                <label>Trạng thái Phân hóa</label>
+                <select id="f-diffStatus">
+                  <option value="Đã phân hóa (18 tuổi)">Đã phân hóa (Chuẩn 18 tuổi)</option>
+                  <option value="Chưa phân hóa (<18 tuổi)">Chưa phân hóa (&lt;18 tuổi - sống như Beta)</option>
+                  <option value="Phân hóa muộn (20-25 tuổi)">Phân hóa muộn (Hiếm gặp, 20-25 tuổi)</option>
+                  <option value="Bất thường / Bí mật">Bất thường / Bí mật</option>
+                </select>
+              </div>
+              <div>
+                <label>Giới tính Sinh lý THỰC TẾ</label>
+                <select id="f-trueCaste" onchange="checkScentDuplicate()">
+                  <option value="Alpha">Alpha</option>
+                  <option value="Beta">Beta</option>
+                  <option value="Omega">Omega</option>
+                  <option value="Enigma">Enigma (Huyền thoại)</option>
+                  <option value="Chưa phân hóa">Chưa phân hóa</option>
+                  <option value="Trùng Tộc Cao Cấp">Trùng Tộc Cao Cấp (Ngụy trang hoàn hảo)</option>
+                  <option value="Trùng Vương">Trùng Vương (Tuyệt mật)</option>
+                </select>
+              </div>
+              <div class="col-span-2" style="background:rgba(184,77,255,0.08); border:1px solid rgba(184,77,255,0.3); padding:9px; border-radius:8px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#e9b3ff; margin-bottom:6px;">
+                  <input type="checkbox" id="f-isDisguised" style="width:auto;" onchange="toggleDisguiseFields()">
+                  Đang che giấu thân phận (Dùng xịt ngụy trang / Ngụy trang sinh học hoàn hảo)
+                </label>
+                <div id="disguise-fields" class="form-grid" style="display:none;">
+                  <div>
+                    <label>Giới tính Công khai bên ngoài</label>
+                    <select id="f-publicCaste">
+                      <option value="Beta">Beta</option>
+                      <option value="Alpha">Alpha</option>
+                      <option value="Omega">Omega</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Mùi hương Công khai / Giả lập</label>
+                    <input type="text" id="f-publicScent" placeholder="VD: Không mùi (Xịt ngụy trang) hoặc mùi giả">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label>Mùi hương Pheromone Độc bản (1 nốt mùi duy nhất)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="f-scent" placeholder="VD: Rượu Rum ủ lâu năm (Beta để Không mùi)" oninput="checkScentDuplicate()">
+                  <button type="button" class="btn btn-gold btn-sm" onclick="rollRandomScent()" title="Gieo mùi hương độc bản chưa ai trùng">🎲 Gieo</button>
+                </div>
+                <div id="scent-warning" style="font-size:10.5px; color:var(--amber); margin-top:3px; display:none;"></div>
+              </div>
+              <div>
+                <label>Đặc điểm Hình thể / Nghịch lý Tạo hóa</label>
+                <select id="f-morphology">
+                  <option value="Tương xứng tiêu chuẩn">Tương xứng tiêu chuẩn</option>
+                  <option value="Omega vai u thịt bắp (2m, sẹo, mùi ngọt)">Nghịch lý: Omega vai u thịt bắp</option>
+                  <option value="Alpha/Enigma ốm yếu mảnh mai (áp lực cực mạnh)">Nghịch lý: Alpha/Enigma ốm yếu mảnh mai</option>
+                  <option value="Hoàn mỹ không tì vết (Quý tộc / Hiệu ứng thung lũng kỳ lạ)">Hoàn mỹ không tì vết</option>
+                  <option value="Khác">Đặc điểm riêng (ghi trong tiểu sử)</option>
+                </select>
+              </div>
+              <div>
+                <label>Trạng thái Tuyến thể & Đánh dấu</label>
+                <select id="f-markStatus">
+                  <option value="Chưa đánh dấu">Chưa đánh dấu (Tự do)</option>
+                  <option value="Đánh dấu tạm thời">Đánh dấu tạm thời</option>
+                  <option value="Đánh dấu vĩnh viễn">Đánh dấu vĩnh viễn (Khế ước linh hồn)</option>
+                  <option value="Sụp đổ tuyến thể">Sụp đổ tuyến thể (Mất bạn đời / Quá liều)</option>
+                  <option value="Không có tuyến thể (Beta)">Không có tuyến thể (Beta)</option>
+                </select>
+              </div>
+              <div>
+                <label>Thuốc ức chế & Trạng thái Sinh lý</label>
+                <input type="text" id="f-suppressant" placeholder="VD: Thuốc ức chế hợp pháp / Chợ đen / Sắp tới kỳ mẫn cảm">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: MENTAL POWER & MECHA -->
+          <div class="char-tab-pane" id="char-tab-2" style="display:none;">
+            <div class="form-grid">
+              <div>
+                <label>Cấp bậc Tinh thần lực</label>
+                <select id="f-mentalGrade" onchange="checkMechaSynergy()">
+                  <option value="F">F (Thấp nhất)</option>
+                  <option value="E">E</option>
+                  <option value="D">D</option>
+                  <option value="C" selected>C (Phổ thông)</option>
+                  <option value="B">B</option>
+                  <option value="A">A (Ưu tú)</option>
+                  <option value="S">S (Thiên tài)</option>
+                  <option value="SS">SS (Hiếm có)</option>
+                  <option value="SSS">SSS (Huyền thoại)</option>
+                </select>
+              </div>
+              <div>
+                <label>Tình trạng Tinh thần lực</label>
+                <select id="f-mentalState">
+                  <option value="Ổn định">Ổn định</option>
+                  <option value="Căng thẳng / Mệt mỏi">Căng thẳng / Mệt mỏi</option>
+                  <option value="Tiền Bạo động Tinh thần">Tiền Bạo động Tinh thần (Cần an thần)</option>
+                  <option value="Đang Bạo động Tinh thần">Đang Bạo động Tinh thần (Nguy hiểm!)</option>
+                </select>
+              </div>
+              <div>
+                <label>Tên Cơ giáp sở hữu</label>
+                <input type="text" id="f-mechaName" placeholder="VD: Aurelia / Không có">
+              </div>
+              <div>
+                <label>Phân cấp Cơ giáp</label>
+                <select id="f-mechaTier" onchange="checkMechaSynergy()">
+                  <option value="Không có">Không sở hữu Cơ giáp</option>
+                  <option value="C">C-Tier (Đại trà - Khoang chứa)</option>
+                  <option value="B">B-Tier (Quân đội tiêu chuẩn)</option>
+                  <option value="A">A-Tier (Chế tạo riêng tinh nhuệ)</option>
+                  <option value="S">S-Tier (Vũ khí Chiến lược - Áp súc Không gian)</option>
+                  <option value="SS/SSS (Thần Cấp)">Thần Cấp SS/SSS (Thất truyền)</option>
+                </select>
+              </div>
+              <div>
+                <label>Tỷ lệ Đồng bộ Nơ-ron (%)</label>
+                <input type="number" id="f-mechaSync" value="75" min="0" max="100">
+              </div>
+              <div>
+                <label>Vật phẩm Áp súc Không gian (nếu S-Tier+)</label>
+                <input type="text" id="f-spatialItem" placeholder="VD: Nhẫn bạc / Chìa khóa / Khuy măng sét">
+              </div>
+              <div class="col-span-2" id="mecha-synergy-box" style="padding:8px 10px; border-radius:6px; font-size:11.5px; display:none;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PSYCHOLOGY & RELATIONSHIPS -->
+          <div class="char-tab-pane" id="char-tab-3" style="display:none;">
+            <div class="form-grid">
+              <div>
+                <label>Hình mẫu Tâm lý / MBTI</label>
+                <select id="f-archetype">
+                  <option value="Trụ cột Kiệt sức (ISTJ/ESTJ)">Trụ cột Kiệt sức (Overworked Pillar)</option>
+                  <option value="Công chức Chán đời (INTP)">Công chức Chán đời (Dead-Inside Bureaucrat)</option>
+                  <option value="Kẻ Phá đám Thiên tài (ENTP)">Kẻ Phá đám / Hacker (Chaotic Troll)</option>
+                  <option value="Cún Vàng Tiên phong (ESFP)">Cún Vàng Tiên phong (Golden Retriever)</option>
+                  <option value="Sĩ quan Đa nghi (INTJ)">Sĩ quan Đa nghi (Paranoid Over-thinker)</option>
+                  <option value="Người Mệt mỏi Lịch thiệp (ISFJ)">Người Mệt mỏi Lịch thiệp (Exhausted/Polite)</option>
+                  <option value="Ký sinh Vô tư (ISFP)">Ký sinh Vô tư (Platonic Parasite)</option>
+                  <option value="Bạch Liên Hoa Tuyệt đối (INFJ)">Bạch Liên Hoa Tuyệt đối (White Lotus)</option>
+                  <option value="Dịu dàng Phổ quát (ENFJ)">Dịu dàng với Mọi người (Indiscriminately Gentle)</option>
+                  <option value="Thiên thần Ngây thơ (ESFJ/ENFP)">Thiên thần Ngây thơ (Oblivious Angel)</option>
+                  <option value="Át chủ bài Đổ vỡ (Broken Ace)">Át chủ bài Đổ vỡ (Broken Ace)</option>
+                  <option value="Quý tộc Tôn thờ / Thâm tình">Quý tộc Thâm tình (Aristocratic Worshipper)</option>
+                </select>
+              </div>
+              <div>
+                <label>Thói quen Đời thường (Mundane Quirk)</label>
+                <input type="text" id="f-quirk" placeholder="VD: Sưu tầm đồng hồ cổ / Nghiện dịch vị caramel">
+              </div>
+              <div class="col-span-2">
+                <label>Tiểu sử Công khai & Năng lực</label>
+                <textarea id="f-bio" placeholder="Mô tả lai lịch, ngoại hình, phong cách chiến đấu hoặc cuộc sống thường nhật..."></textarea>
+              </div>
+              <div class="col-span-2">
+                <label style="color:#d8b4fe;">🔒 Cốt lõi Ẩn giấu / Bí mật / Vết thương tâm lý (Ẩn ở chế độ Công khai)</label>
+                <textarea id="f-darkCore" placeholder="VD: Chấn thương tâm lý sau trận tập kích Trùng tộc, bí mật giao dịch chợ đen, hoặc nỗi sợ liên hôn..."></textarea>
+              </div>
+
+              <!-- Relationships Builder -->
+              <div class="col-span-2" style="border-top:1px solid var(--border-dim); padding-top:10px; margin-top:4px;">
+                <div class="info-label">
+                  <span>🕸️ Quản lý Mối quan hệ Nhân vật</span>
+                </div>
+                <div id="f-rel-list" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;"></div>
+                <div style="background:rgba(7,12,28,0.8); border:1px solid var(--border-dim); border-radius:8px; padding:10px;">
+                  <div class="form-grid" style="gap:8px;">
+                    <div>
+                      <label>Đối tượng Liên kết</label>
+                      <select id="rel-add-target"></select>
+                    </div>
+                    <div>
+                      <label>Loại Quan hệ</label>
+                      <select id="rel-add-type">
+                        <option value="Đồng đội / Đồng minh">Đồng đội / Đồng minh</option>
+                        <option value="Hôn ước / Liên hôn">Hôn ước / Liên hôn Chính trị</option>
+                        <option value="Tình cảm / Tri kỷ">Tình cảm / Tri kỷ</option>
+                        <option value="Đánh dấu Tạm thời">Đánh dấu Tạm thời (Pheromone)</option>
+                        <option value="Đánh dấu Vĩnh viễn">Đánh dấu Vĩnh viễn (Khế ước)</option>
+                        <option value="Đối thủ / Thù địch">Đối thủ / Kẻ thù không đội trời chung</option>
+                        <option value="Đã có chủ / Miễn nhiễm">Đã có chủ / Miễn nhiễm quyến rũ</option>
+                        <option value="Bí mật / Thao túng">Bí mật / Theo dõi / Thao túng (GM)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label>Giai đoạn Tình cảm (5 Stage)</label>
+                      <select id="rel-add-stage">
+                        <option value="0">Không áp dụng (Thuần công việc/Thù địch)</option>
+                        <option value="1">Giai đoạn 1: Sự Lịch thiệp Xa cách</option>
+                        <option value="2">Giai đoạn 2: Dò xét & Thử thách</option>
+                        <option value="3">Giai đoạn 3: Giằng xé & Kéo đẩy</option>
+                        <option value="4">Giai đoạn 4: Thói quen & Đồng minh</option>
+                        <option value="5">Giai đoạn 5: Tri kỷ Trăm năm</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label>Phản ứng Sinh học / Pheromone</label>
+                      <input type="text" id="rel-add-bio" placeholder="VD: An thần tức thì / Bài xích buồn nôn / Không mùi">
+                    </div>
+                    <div class="col-span-2" style="display:flex; gap:8px; align-items:center;">
+                      <input type="text" id="rel-add-note" placeholder="Ghi chú chi tiết về mối quan hệ này...">
+                      <label style="display:flex; align-items:center; gap:5px; white-space:nowrap; margin:0; cursor:pointer;">
+                        <input type="checkbox" id="rel-add-two-way" checked style="width:auto;"> Hai chiều
+                      </label>
+                      <button type="button" class="btn btn-primary btn-sm" onclick="addRelToForm()">➕ Thêm Liên kết</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="btn-delete-char" style="margin-right:auto; display:none;" onclick="deleteCurrentChar()">🗑️ Xóa Nhân vật</button>
+      <button class="btn" onclick="closeModal('modal-char')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveCharForm()">💾 Lưu Hồ sơ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT LOCATION -->
+<div class="modal-backdrop" id="modal-loc">
+  <div class="modal-box sm">
+    <div class="modal-header">
+      <h3 style="font-size:15px; color:var(--cyan-glow);" id="loc-modal-title">📍 Thêm / Sửa Địa danh</h3>
+      <button class="btn btn-sm" onclick="closeModal('modal-loc')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="col-span-2">
+          <label>Tên Địa danh *</label>
+          <input type="text" id="l-name" placeholder="VD: Phòng thí nghiệm Sinh học Tuyến thể B-04">
+        </div>
+        <div class="col-span-2">
+          <label>Mô tả ngắn (Phụ đề trên Map)</label>
+          <input type="text" id="l-sub" placeholder="VD: Khu vực kiểm soát nghiêm ngặt của Hoàng thất">
+        </div>
+        <div>
+          <label>Biểu tượng (Emoji)</label>
+          <input type="text" id="l-icon" value="🛰️">
+        </div>
+        <div>
+          <label>Mức độ An ninh / Nguy hiểm</label>
+          <select id="l-danger">
+            <option value="safe">An toàn tuyệt đối (Safe Zone)</option>
+            <option value="semi">Bán an toàn (Thực tập / Biên giới)</option>
+            <option value="lawless">Vô pháp / Khu Ngầm</option>
+            <option value="red">Vùng Đỏ Trùng Tộc (Red Zone)</option>
+          </select>
+        </div>
+        <div>
+          <label>Thế lực Kiểm soát</label>
+          <select id="l-faction"></select>
+        </div>
+        <div>
+          <label>Nhãn Vùng / Phân khu</label>
+          <input type="text" id="l-zone" placeholder="VD: Khối Quân sự">
+        </div>
+        <div class="col-span-2">
+          <label>Mô tả Địa lý, Luật lệ & Tình báo</label>
+          <textarea id="l-desc" placeholder="Ghi chú đặc điểm khí hậu, máy quét an ninh, hoặc sự kiện từng xảy ra tại đây..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="btn-delete-loc" style="margin-right:auto; display:none;" onclick="deleteCurrentLoc()">🗑️ Xóa Địa danh</button>
+      <button class="btn" onclick="closeModal('modal-loc')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveLocForm()">💾 Lưu Địa danh</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT FACTION -->
+<div class="modal-backdrop" id="modal-faction">
+  <div class="modal-box sm">
+    <div class="modal-header">
+      <h3 style="font-size:15px; color:var(--cyan-glow);" id="fac-modal-title">⚔️ Quản lý Thế lực</h3>
+      <button class="btn btn-sm" onclick="closeModal('modal-faction')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="col-span-2">
+          <label>Tên Thế lực *</label>
+          <input type="text" id="fac-name" placeholder="VD: Tập đoàn Dược phẩm Elysium">
+        </div>
+        <div>
+          <label>Biểu tượng</label>
+          <input type="text" id="fac-icon" value="⚜️">
+        </div>
+        <div>
+          <label>Màu đại diện</label>
+          <input type="color" id="fac-color" value="#38bdf8" style="height:34px; padding:2px;">
+        </div>
+        <div class="col-span-2">
+          <label>Đại bản doanh (Trên Bản đồ)</label>
+          <select id="fac-hq"></select>
+        </div>
+        <div class="col-span-2">
+          <label>Mô tả Quyền lực, Chủ trương & Bí mật</label>
+          <textarea id="fac-desc"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-faction')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveFactionForm()">💾 Lưu Thế lực</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CHRONOS & 1D10 FORTUNE -->
+<div class="modal-backdrop" id="modal-chronos">
+  <div class="modal-box sm">
+    <div class="modal-header">
+      <h3 style="font-size:15px; color:var(--gold);">⏳ Hệ thống Thời gian & Khí vận 1D10</h3>
+      <button class="btn btn-sm" onclick="closeModal('modal-chronos')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div>
+          <label>Ngày hiện tại (1 Mùa = 28 Ngày)</label>
+          <input type="number" id="c-day" min="1" value="1">
+        </div>
+        <div>
+          <label>Mùa trong năm</label>
+          <select id="c-season">
+            <option value="Xuân">Xuân (Lễ hội Tinh tú / Trùng tộc sinh sản)</option>
+            <option value="Hè">Hè (Bão bức xạ / Thực tập Năm 3)</option>
+            <option value="Thu">Thu (Giải đấu Liên Học viện / Lễ Tưởng niệm)</option>
+            <option value="Đông">Đông (Bão tuyết đóng băng / Lễ hội Neon Băng)</option>
+          </select>
+        </div>
+        <div class="col-span-2">
+          <label>Giai đoạn trong ngày</label>
+          <select id="c-phase">
+            <option value="Sáng (06:00 - 11:59)">Sáng (06:00 - 11:59)</option>
+            <option value="Chiều (12:00 - 17:59)">Chiều (12:00 - 17:59)</option>
+            <option value="Tối (18:00 - 23:59)">Tối (18:00 - 23:59)</option>
+            <option value="Đêm khuya (00:00 - 05:59)">Đêm khuya (00:00 - 05:59)</option>
+          </select>
+        </div>
+        <div class="col-span-2 info-box" style="text-align:center;">
+          <div class="info-label" style="justify-content:center;">Xúc xắc Khí vận Hôm nay (1D10)</div>
+          <div id="c-fortune-display" style="font-size:20px; font-weight:800; color:var(--gold); margin:6px 0;">Chưa gieo</div>
+          <p id="c-fortune-desc" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></p>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <button class="btn btn-gold" onclick="rollDailyFortune()">🎲 Gieo Khí vận 1D10</button>
+            <button class="btn btn-primary" onclick="advanceTimePhase()">⏩ Qua lượt (+1 Giai đoạn)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveChronos()">Đóng & Cập nhật</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DATA BACKUP / IMPORT / RESET -->
+<div class="modal-backdrop" id="modal-io">
+  <div class="modal-box sm">
+    <div class="modal-header">
+      <h3 style="font-size:15px; color:var(--cyan-glow);">💾 Quản lý Dữ liệu Quang Não</h3>
+      <button class="btn btn-sm" onclick="closeModal('modal-io')">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">
+        Mọi thay đổi được tự động lưu vào trình duyệt (<code>localStorage</code>). Bạn có thể xuất file JSON để sao lưu toàn bộ bản đồ, ảnh đại diện, thế lực và nhân vật.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="exportWorldJSON()">⬇️ Tải xuống Sao lưu (.json)</button>
+        <button class="btn" onclick="document.getElementById('import-json-file').click()">⬆️ Nhập file Sao lưu (.json)</button>
+        <input type="file" id="import-json-file" accept=".json" style="display:none" onchange="importWorldJSON(event)">
+      </div>
+      <div class="info-box" style="border-color:rgba(255,51,88,0.4);">
+        <div class="info-label" style="color:#ff6b85;">Vùng Nguy hiểm</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" onclick="clearOnlyCharacters()">🧹 Xóa hết Nhân vật mẫu (Giữ Map)</button>
+          <button class="btn btn-danger btn-sm" onclick="resetAllData()">⚠️ Khôi phục Mặc định ban đầu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   1. WORLD DATA MODEL & LORE SEED (STRICTLY FOLLOWING SYSTEM PROMPT)
+========================================================================= */
+const STORAGE_KEY = 'star_empire_eabo_world_v1';
+
+const SCENT_POOL = [
+  // Trái cây
+  'Cam Bergamot Lạnh', 'Đào Chín Mọng', 'Táo Xanh Tươi', 'Việt Quất Rừng', 'Chanh Dây Chua Thanh',
+  // Đồ uống & Thực phẩm
+  'Sữa Dâu Tây', 'Cacao Sữa Ấm', 'Rượu Rum Ủ Lâu Năm', 'Whiskey Khói Than', 'Trà Đen Đắng', 'Đường Kéo Ngọt Ngào', 'Rượu Vodka Băng Giá', 'Cà Phê Rang Cháy',
+  // Gỗ
+  'Gỗ Tuyết Tùng Đông Cứng', 'Trầm Hương Ngạt Thở', 'Gỗ Đàn Hương Cổ Thụ', 'Gỗ Thông Tuyết Phủ', 'Gỗ Gụ Đỏ Thẫm',
+  // Thảo mộc
+  'Bạc Hà Nghiền Nát', 'Lá Hương Thảo Khô', 'Bạch Đàn Lạnh', 'Lá Xô Thơm Đắng',
+  // Hoa
+  'Hoa Hồng Gai Dại', 'Hoa Nhài Đêm', 'Hoa Sen Tuyết', 'Hoa Lan Huyết', 'Hoa Diên Vĩ Tím',
+  // Nguyên tố & Trừu tượng
+  'Gió Biển Mặn Mòi', 'Đất Ẩm Sau Mưa (Petrichor)', 'Tro Tàn Cháy Xém', 'Dầu Gió Bạc Hà', 'Mùi Ozone Sấm Sét', 'Muối Biển Khô'
+];
+
+const FORTUNE_TABLE = {
+  10: { label: '10 - Đại Cát', desc: 'Thời tiết hoàn hảo, đồng bộ cơ giáp bùng nổ, nhặt được vật liệu hiếm, trưởng quan bất ngờ dễ tính.' },
+  9:  { label: '9 - Trung Cát', desc: 'Mọi việc trôi chảy, trùng hợp may mắn nhỏ, cảm nhận tinh thần lực mượt mà.' },
+  8:  { label: '8 - Tiểu Cát', desc: 'Một ngày học tập và huấn luyện năng suất, thuận lợi.' },
+  7:  { label: '7 - Tiểu Cát', desc: 'Khí hậu ôn hòa, giao tiếp ổn định, không có trở ngại đáng kể.' },
+  6:  { label: '6 - Bình', desc: 'Một ngày bình thường đúng nghĩa tại Đế Quốc Tinh Tế.' },
+  5:  { label: '5 - Bình', desc: 'Không có biến cố đặc biệt, mọi lịch trình diễn ra đúng giờ.' },
+  4:  { label: '4 - Tiểu Hung', desc: 'Rắc rối nhỏ: Quang não chập chờn, kiểm tra đột xuất, hoặc dịch dinh dưỡng khó nuốt.' },
+  3:  { label: '3 - Tiểu Hung', desc: 'Thiết bị giới hạn an toàn trong buồng tập giật nhẹ, lịch trình bị trễ.' },
+  2:  { label: '2 - Tiểu Hung', desc: 'Va chạm lời nói khó chịu với kẻ đối nghịch hoặc kẹt xe phi hành khí.' },
+  1:  { label: '1 - Đại Hung', desc: 'Thảm họa tiềm tàng: Bất thường thời tiết cực đoan, cơ giáp hỏng hóc, Trùng tộc tập kích hoặc bị phe đối địch gài bẫy!' }
+};
+
+function getDefaultData() {
+  return {
+    chronos: { day: 1, season: 'Xuân', phase: 'Sáng (06:00 - 11:59)', fortune: 6 },
+    factions: [
+      { id: 'hoang-that', name: 'Hoàng Thất Đế Quốc', icon: '👑', color: '#f5c542', hq: 'hoang-cung', desc: 'Đỉnh cao quyền lực tối thượng tại Đế Tinh. Nắm giữ Hạm đội Cận vệ và Cục Thẩm định Tương thích Gen nhằm bảo tồn huyết thống đỉnh cao.' },
+      { id: 'lavigne', name: 'Gia tộc Lavigne', icon: '⚜️', color: '#3b82f6', hq: 'phu-lavigne', desc: 'Một trong Tứ Đại Gia Tộc cổ xưa. Nổi tiếng với các chỉ huy chiến lược có Tinh thần lực cấp cao và mạng lưới chính trị khép kín.' },
+      { id: 'bernard', name: 'Gia tộc Bernard', icon: '🛡️', color: '#ef4444', hq: 'phu-bernard', desc: 'Gia tộc võ tướng trong Tứ Đại Gia Tộc, sản sinh ra nhiều phi công Cơ giáp hạng nặng và tướng lĩnh Tiền tuyến.' },
+      { id: 'rousseau', name: 'Gia tộc Rousseau', icon: '🌿', color: '#10b981', hq: 'phu-rousseau', desc: 'Nắm giữ độc quyền ngành Dược phẩm Sinh học, sản xuất thuốc ức chế EABO hợp pháp và bệnh viện quân y.' },
+      { id: 'auclair', name: 'Gia tộc Auclair', icon: '💠', color: '#a855f7', hq: 'phu-auclair', desc: 'Gia tộc nắm giữ hạ tầng Mạng lưới Quang Não, công nghệ Áp súc Không gian và thông tin tình báo Đế Quốc.' },
+      { id: 'quan-doi', name: 'Quân đội & Hạm đội Đế Quốc', icon: '🚀', color: '#06b6d4', hq: 'ky-ham-de-quoc', desc: 'Lực lượng nòng cốt chiến đấu tại Tiền tuyến Vùng Đỏ, bảo vệ khiên phòng thủ Đế Tinh và trấn áp Vành đai ngoài.' },
+      { id: 'prenn', name: 'Học viện Prenn', icon: '🏛️', color: '#38bdf8', hq: 'hoc-vien-prenn', desc: 'Học viện danh giá bậc nhất Đế Tinh, chia làm Khối Quân sự (4 khoa) và Khối Văn hóa. Nơi ươm mầm thiên tài và những mối tình thanh xuân.' },
+      { id: 'lierre', name: 'Học viện Lierre', icon: '🔬', color: '#14b8a6', hq: 'hoc-vien-lierre', desc: 'Học viện tinh hoa dành riêng cho các Beta xuất sắc, chứng minh trí tuệ và quyền lực hệ thống không thua kém Alpha.' },
+      { id: 'bouclier', name: 'Học viện Quân sự Bouclier', icon: '⚔️', color: '#f97316', hq: 'hoc-vien-bouclier', desc: 'Học viện quân sự thuần túy hà khắc nhất, tập trung vào phòng thủ chiến thuật và huấn luyện thể chất tàn khốc.' },
+      { id: 'ngam', name: 'Thế lực Ngầm & Trường Đấu', icon: '🎭', color: '#e11d48', hq: 'san-dau-sinh-tu', desc: 'Hoạt động tại Tầng dưới Đế Tinh và Vệ tinh Vô Pháp. Nơi giới quý tộc cá cược sinh mạng học viên nghèo và buôn thuốc ức chế chợ đen.' },
+      { id: 'dan-thuong', name: 'Dân sự / Tập đoàn / Giải trí', icon: '📡', color: '#94a3b8', hq: 'do-thi-tang-tren', desc: '60% xã hội vận hành bằng công việc 9-5, livestream Quang Não, Idol ảo/thật, E-sports cơ giáp và ẩm thực đường phố.' },
+      { id: 'vanh-dai', name: 'Phe Bất mãn Vành đai Ngoài', icon: '🔥', color: '#d97706', hq: 'khu-dan-cu-vanh-dai', desc: 'Các thuộc địa bị Đế Tinh cắt nguồn cung từ 5 năm trước, âm ỉ phong trào phản kháng và buôn lậu lõi cơ giáp.' },
+      { id: 'trung-toc', name: 'Trùng Tộc (Zerg Swarm)', icon: '🕷️', color: '#9333ea', hq: 'vuc-tham-trung-sao', desc: 'Thảm họa vũ trụ tiến hóa không ngừng. Trùng tộc Cao cấp và Trùng Vương có ngoại hình, máu đỏ, nhiệt độ và pheromone giống hệt con người.' }
+    ],
+    locations: [
+      // === LAYER 1: GALACTIC ===
+      { id: 'de-tinh', parentId: null, layer: 1, name: 'Đế Tinh (Imperial Capital)', subtitle: 'Trung tâm Quyền lực & Khiên Bất Khả Xâm Phạm', icon: '🌍', factionId: 'hoang-that', danger: 'safe', x: 740, y: 490, zoneLabel: 'Vùng Lõi An Toàn', routesTo: ['hanh-tinh-thuc-tap', 'hanh-tinh-nghi-duong', 've-tinh-vo-phap', 'vanh-dai-ngoai'], desc: 'Đỉnh cao của Thời đại Tinh tế. Bầu trời đầy phi hành khí hào nhoáng, các tòa tháp kính và quảng cáo hologram. Được bảo vệ tuyệt đối bởi Hạm đội Hoàng gia và Khiên hành tinh.' },
+      { id: 'hanh-tinh-thuc-tap', parentId: null, layer: 1, name: 'Hành tinh Thực địa M-09', subtitle: 'Bãi Thực tập Năm 3 (Bán An Toàn)', icon: '🪐', factionId: 'prenn', danger: 'semi', x: 440, y: 250, zoneLabel: 'Vùng Huấn Luyện', routesTo: ['de-tinh'], desc: 'Hành tinh rừng rậm dùng cho kỳ Thực tập Thực địa Năm 3 của các Học viện. Thả đầy robot Trùng tộc giả lập, dưới sự giám sát của tàu giáo viên — nhưng đôi khi xuất hiện vết nứt bất thường.' },
+      { id: 'hanh-tinh-nghi-duong', parentId: null, layer: 1, name: 'Hành tinh Đại dương Azurea', subtitle: 'Thiên đường Nghỉ dưỡng Quý tộc', icon: '🌊', factionId: 'hoang-that', danger: 'safe', x: 390, y: 730, zoneLabel: 'Vùng Lõi An Toàn', routesTo: ['de-tinh'], desc: 'Hành tinh biển xanh nguyên sơ, nơi Tứ Đại Gia Tộc và giới thượng lưu đổ về tránh nóng mỗi mùa Hè trên những chiếc phi hành khí siêu sang.' },
+      { id: 've-tinh-vo-phap', parentId: null, layer: 1, name: 'Vệ tinh Vô Pháp K-47', subtitle: 'Chợ Đen & Trường Đấu Ngoài Luật', icon: '🌑', factionId: 'ngam', danger: 'lawless', x: 1030, y: 230, zoneLabel: 'Vùng Xám Ngoài Luật', routesTo: ['de-tinh', 'tien-tuyen'], desc: 'Trạm vệ tinh không chịu sự kiểm soát trực tiếp của luật Đế quốc. Thiên đường của kẻ buôn lậu lõi cơ giáp, tin tặc Quang não và sàn đấu sinh tử.' },
+      { id: 'vanh-dai-ngoai', parentId: null, layer: 1, name: 'Vành đai Ngoài (Outer Rim)', subtitle: 'Thuộc địa Khai khoáng & Nổi dậy Ngầm', icon: '☄️', factionId: 'vanh-dai', danger: 'semi', x: 1090, y: 720, zoneLabel: 'Biên Giới Khắc Nghiệt', routesTo: ['de-tinh', 'tien-tuyen'], desc: 'Vùng biên bị Đế Tinh cắt giảm đường tiếp tế dinh dưỡng nhiều năm trước. Thường xuyên xảy ra đụng độ lẻ tẻ với Trùng tộc Trung cấp và các nhóm phản kháng.' },
+      { id: 'tien-tuyen', parentId: null, layer: 1, name: 'Tiền tuyến Vùng Đỏ (Red Zone)', subtitle: 'Cối Xay Thịt Vũ Trụ', icon: '💥', factionId: 'quan-doi', danger: 'red', x: 1380, y: 470, zoneLabel: 'Vùng Chiến Sự Tuyệt Đối', routesTo: ['ve-tinh-vo-phap', 'vanh-dai-ngoai'], desc: 'Không có hào quang nhân vật chính ở đây. Biển Trùng tộc vô tận, mưa axit và những trận chiến cơ giáp tàn khốc cướp đi sinh mạng hàng vạn binh sĩ mỗi mùa.' },
+
+      // === LAYER 2: ĐẾ TINH ===
+      { id: 'hoang-cung', parentId: 'de-tinh', layer: 2, name: 'Hoàng Cung Đế Quốc', subtitle: 'Trung tâm Tối cao & Cục Xét nghiệm Gen', icon: '👑', factionId: 'hoang-that', danger: 'safe', x: 800, y: 200, zoneLabel: 'Khu Hoàng Gia', routesTo: ['khu-tu-dai', 'hoc-vien-prenn', 'do-thi-tang-tren'], desc: 'Cung điện tráng lệ được bảo vệ bởi Đội Cận vệ Hoàng gia. Nơi định đoạt vận mệnh chính trị và những cuộc liên hôn ép buộc dựa trên xét nghiệm tương thích Gen.' },
+      { id: 'khu-tu-dai', parentId: 'de-tinh', layer: 2, name: 'Khu Tứ Đại Gia Tộc', subtitle: 'Lavigne · Bernard · Rousseau · Auclair', icon: '🏰', factionId: 'lavigne', danger: 'safe', x: 460, y: 290, zoneLabel: 'Khu Quý Tộc Cổ Xưa', routesTo: ['hoang-cung', 'do-thi-tang-tren', 'hoc-vien-bouclier'], desc: 'Quần thể dinh thự biệt lập với công nghệ an ninh tối tân. Đằng sau vẻ xa hoa là những toan tính thừa kế, sự cô độc và các khuyết tật di truyền giấu kín.' },
+      { id: 'hoc-vien-prenn', parentId: 'de-tinh', layer: 2, name: 'Học viện Prenn', subtitle: 'Đệ nhất Học viện (Quân sự & Văn hóa)', icon: '🏛️', factionId: 'prenn', danger: 'safe', x: 1120, y: 310, zoneLabel: 'Khu Giáo Dục Tinh Hoa', routesTo: ['hoang-cung', 'do-thi-tang-tren', 'hoc-vien-lierre'], desc: 'Học viện lớn và danh giá nhất Đế Tinh. Sinh viên học tập, ăn căng tin, trêu chọc nhau trong không khí thanh xuân vườn trường yên bình trước khi ra chiến trường.' },
+      { id: 'hoc-vien-lierre', parentId: 'de-tinh', layer: 2, name: 'Học viện Lierre', subtitle: 'Thành trì Tinh hoa của Giới Beta', icon: '🔬', factionId: 'lierre', danger: 'safe', x: 1210, y: 580, zoneLabel: 'Khu Học Thuật Beta', routesTo: ['hoc-vien-prenn', 'do-thi-tang-tren'], desc: 'Học viện chuyên đào tạo các Beta kiệt xuất về kỹ thuật, kinh tế và quản trị, khẳng định vị thế không thể thay thế trong bộ máy Đế quốc.' },
+      { id: 'hoc-vien-bouclier', parentId: 'de-tinh', layer: 2, name: 'Học viện Quân sự Bouclier', subtitle: 'Lò Luyện Thiết Giáp & Thực chiến', icon: '⚔️', factionId: 'bouclier', danger: 'safe', x: 420, y: 570, zoneLabel: 'Khu Quân Sự Khắc Nghiệt', routesTo: ['khu-tu-dai', 'do-thi-tang-tren', 'cang-vu-tru-trung-tam'], desc: 'Học viện quân sự thuần túy nổi tiếng với kỷ luật thép, bài tập trọng lực cao và thái độ cạnh tranh nảy lửa trong Giải đấu Liên Học viện.' },
+      { id: 'do-thi-tang-tren', parentId: 'de-tinh', layer: 2, name: 'Đô thị Tầng trên', subtitle: 'Giải trí Quang Não, Idol & Tập đoàn', icon: '🏙️', factionId: 'dan-thuong', danger: 'safe', x: 800, y: 490, zoneLabel: 'Khu Đô Thị Hiện Đại', routesTo: ['hoang-cung', 'khu-tu-dai', 'hoc-vien-prenn', 'hoc-vien-lierre', 'hoc-vien-bouclier', 'khu-tang-duoi'], desc: 'Phồn hoa rực rỡ ánh đèn neon, tràn ngập bảng quảng cáo hologram của Idol, cửa hàng thuốc ức chế hợp pháp và các quán trà sữa/ẩm thực sinh học.' },
+      { id: 'cang-vu-tru-trung-tam', parentId: 'de-tinh', layer: 2, name: 'Cảng Tinh Hạm Trung tâm', subtitle: 'Cổng Bước Nhảy Không Gian', icon: '🛫', factionId: 'quan-doi', danger: 'safe', x: 200, y: 420, zoneLabel: 'Cửa Ngõ Quỹ Đạo', routesTo: ['hoc-vien-bouclier', 'khu-tu-dai'], desc: 'Nơi cập bến của các Tinh hạm viễn chinh khổng lồ thực hiện bước nhảy không gian kết nối Đế Tinh với toàn thiên hà.' },
+      { id: 'khu-tang-duoi', parentId: 'de-tinh', layer: 2, name: 'Khu Tầng dưới & Đấu trường Ngầm', subtitle: 'Bí mật Công khai & Sàn Đấu Sinh Tử', icon: '🕳️', factionId: 'ngam', danger: 'lawless', x: 800, y: 790, zoneLabel: 'Vùng Ngầm Tầng Sâu', routesTo: ['do-thi-tang-tren'], desc: 'Ẩn sâu dưới ánh hào quang Đế Tinh. Nơi sinh viên nghèo bán mạng trong cơ giáp để mua thuốc ức chế, giới quý tộc giấu mặt cá cược, và người dân ăn lẩu tổng hợp sưởi ấm mùa Đông.' },
+
+      // === LAYER 3: HOÀNG CUNG ===
+      { id: 'dai-sanh-hoang-gia', parentId: 'hoang-cung', layer: 3, name: 'Đại sảnh Hoàng gia', subtitle: 'Nơi tổ chức Yến tiệc & Thiết triều', icon: '🏛️', factionId: 'hoang-that', danger: 'safe', x: 800, y: 280, zoneLabel: 'Khu Nghi Lễ', routesTo: ['cuc-tham-dinh-gen', 'doanh-trai-can-ve'], desc: 'Mái vòm pha lê nhìn thẳng lên bầu trời sao. Nơi diễn ra các buổi dạ tiệc cuối năm và tuyên bố sắc phong chính thức.' },
+      { id: 'cuc-tham-dinh-gen', parentId: 'hoang-cung', layer: 3, name: 'Cục Thẩm định Tương thích Gen', subtitle: 'Kho Dữ liệu DNA Toàn Đế Quốc', icon: '🧬', factionId: 'hoang-that', danger: 'safe', x: 480, y: 560, zoneLabel: 'Cơ Quan Tuyệt Mật', routesTo: ['dai-sanh-hoang-gia'], desc: 'Nơi quét cơ sở dữ liệu DNA của cả quý tộc lẫn dân thường để tìm kiếm cặp đôi tương thích sinh học cao, có thể thay đổi số phận một người chỉ sau một đêm.' },
+      { id: 'doanh-trai-can-ve', parentId: 'hoang-cung', layer: 3, name: 'Doanh trại Cận vệ Hoàng gia', subtitle: 'Lực lượng Bảo vệ Nội đô', icon: '🛡️', factionId: 'hoang-that', danger: 'safe', x: 1120, y: 560, zoneLabel: 'Khu An Ninh', routesTo: ['dai-sanh-hoang-gia'], desc: 'Đội cận vệ tinh nhuệ nhất Đế Tinh, luôn giữ kỷ luật sắt và phản ứng trong tích tắc trước mọi mối đe dọa.' },
+
+      // === LAYER 3: KHU TỨ ĐẠI GIA TỘC ===
+      { id: 'phu-lavigne', parentId: 'khu-tu-dai', layer: 3, name: 'Phủ Gia tộc Lavigne', subtitle: 'Dinh thự Chiến lược & Hồ sơ Quân vụ', icon: '⚜️', factionId: 'lavigne', danger: 'safe', x: 430, y: 310, zoneLabel: 'Đông Bắc Khu Quý Tộc', routesTo: ['phu-bernard', 'phu-rousseau'], desc: 'Kiến trúc đá trắng cổ điển, thư phòng chất đầy báo cáo ngân sách hạm đội và sa bàn chiến thuật.' },
+      { id: 'phu-bernard', parentId: 'khu-tu-dai', layer: 3, name: 'Phủ Gia tộc Bernard', subtitle: 'Dinh thự Võ tướng & Kho Cơ giáp Tư nhân', icon: '🛡️', factionId: 'bernard', danger: 'safe', x: 1170, y: 310, zoneLabel: 'Tây Bắc Khu Quý Tộc', routesTo: ['phu-lavigne', 'phu-auclair'], desc: 'Có bãi tập đấu kiếm và khoang bảo dưỡng cơ giáp riêng ngay trong khuôn viên gia tộc.' },
+      { id: 'phu-rousseau', parentId: 'khu-tu-dai', layer: 3, name: 'Phủ Gia tộc Rousseau', subtitle: 'Viện Dược phẩm & Nhà kính Thực vật Cổ', icon: '🌿', factionId: 'rousseau', danger: 'safe', x: 430, y: 690, zoneLabel: 'Đông Nam Khu Quý Tộc', routesTo: ['phu-lavigne', 'phu-auclair'], desc: 'Trồng các loài thảo mộc quý hiếm từ thời Trái Đất cổ đại dùng để điều chế thuốc ức chế cao cấp.' },
+      { id: 'phu-auclair', parentId: 'khu-tu-dai', layer: 3, name: 'Phủ Gia tộc Auclair', subtitle: 'Trung tâm Mật mã & Máy chủ Quang não', icon: '💠', factionId: 'auclair', danger: 'safe', x: 1170, y: 690, zoneLabel: 'Tây Nam Khu Quý Tộc', routesTo: ['phu-bernard', 'phu-rousseau'], desc: 'Dinh thự yên tĩnh đến mức đáng sợ, vận hành bởi hệ thống trí tuệ nhân tạo và tường lửa dày đặc.' },
+
+      // === LAYER 3: HỌC VIỆN PRENN ===
+      { id: 'prenn-chi-huy', parentId: 'hoc-vien-prenn', layer: 3, name: 'Khoa Chỉ Huy', subtitle: 'Phòng Sa bàn Quang não & Chiến thuật', icon: '🧭', factionId: 'prenn', danger: 'safe', x: 450, y: 260, zoneLabel: 'Khối Quân Sự', routesTo: ['prenn-co-giap', 'prenn-van-hoa'], desc: 'Bộ não của hạm đội tương lai. Yêu cầu Tinh thần lực và IQ cực cao, thường xuyên diễn ra các trận tập trận sa bàn căng thẳng.' },
+      { id: 'prenn-co-giap', parentId: 'hoc-vien-prenn', layer: 3, name: 'Khoa Cơ Giáp', subtitle: 'Buồng Mô phỏng VR & Đấu trường Tập luyện', icon: '🤖', factionId: 'prenn', danger: 'safe', x: 800, y: 220, zoneLabel: 'Khối Quân Sự', routesTo: ['prenn-chi-huy', 'prenn-che-tao', 'prenn-ky-tuc-xa'], desc: 'Tiên phong chiến trường. Nơi quy tụ đông đảo các Alpha kiêu ngạo, ồn ào nhưng nhiệt huyết, lúc nào cũng nồng nặc mùi pheromone kiềm chế và thép nóng.' },
+      { id: 'prenn-che-tao', parentId: 'hoc-vien-prenn', layer: 3, name: 'Khoa Chế Tạo', subtitle: 'Xưởng Cơ Giáp & Luyện kim Không gian', icon: '🔧', factionId: 'prenn', danger: 'safe', x: 1150, y: 270, zoneLabel: 'Khối Quân Sự', routesTo: ['prenn-co-giap', 'prenn-ho-tro'], desc: 'Tay dính đầy dầu mỡ và bụi kim loại. Địa bàn của các thiên tài Beta đam mê Giải phẫu Cơ giáp và sửa chữa khẩn cấp.' },
+      { id: 'prenn-ho-tro', parentId: 'hoc-vien-prenn', layer: 3, name: 'Khoa Hỗ Trợ & Trung tâm Y tế', subtitle: 'Trị liệu Tinh thần lực & Hậu cần', icon: '🩺', factionId: 'prenn', danger: 'safe', x: 1140, y: 630, zoneLabel: 'Khối Quân Sự / Y Tế', routesTo: ['prenn-che-tao', 'prenn-ky-tuc-xa'], desc: 'Nơi tập trung nhiều Beta và các Omega công khai (đã uống thuốc ức chế). Thường bị dân Khoa Cơ giáp trêu là "bảo mẫu" nhưng thiếu họ là cả đội gục ngã.' },
+      { id: 'prenn-van-hoa', parentId: 'hoc-vien-prenn', layer: 3, name: 'Khối Văn Hóa & Giảng đường', subtitle: 'Kinh tế · Văn hóa · Sinh hoạt Đại học', icon: '📚', factionId: 'prenn', danger: 'safe', x: 450, y: 630, zoneLabel: 'Khối Văn Hóa (An toàn)', routesTo: ['prenn-chi-huy', 'prenn-ky-tuc-xa'], desc: 'Hoạt động như một trường đại học hiện đại yên bình, tách biệt hoàn toàn với khói lửa chiến tranh.' },
+      { id: 'prenn-ky-tuc-xa', parentId: 'hoc-vien-prenn', layer: 3, name: 'Khu Ký Túc Xá & Căng Tin', subtitle: 'Đời sống Thường nhật & Hò hẹn Tuổi trẻ', icon: '☕', factionId: 'prenn', danger: 'safe', x: 800, y: 760, zoneLabel: 'Khu Sinh Hoạt Chung', routesTo: ['prenn-co-giap', 'prenn-ho-tro', 'prenn-van-hoa'], desc: 'Nơi diễn ra những bữa ăn căng tin ồn ào, những buổi gặp gỡ ngại ngùng ngoài hành lang, gửi đồ ăn vặt quê nhà và những rung động đầu đời.' },
+
+      // === LAYER 3: HỌC VIỆN LIERRE & BOUCLIER ===
+      { id: 'lierre-nghien-cuu', parentId: 'hoc-vien-lierre', layer: 3, name: 'Viện Công nghệ Beta', subtitle: 'Kỹ thuật Quang não & Dược phẩm', icon: '💻', factionId: 'lierre', danger: 'safe', x: 520, y: 450, zoneLabel: 'Khu Nghiên Cứu', routesTo: ['lierre-chien-luoc'], desc: 'Không bị chi phối bởi bản năng pheromone, phòng lab của Lierre đạt hiệu suất nghiên cứu cao nhất Đế Quốc.' },
+      { id: 'lierre-chien-luoc', parentId: 'hoc-vien-lierre', layer: 3, name: 'Giảng đường Quản trị Tinh tế', subtitle: 'Đào tạo Quan chức & Hậu cần Cấp cao', icon: '📊', factionId: 'lierre', danger: 'safe', x: 1080, y: 450, zoneLabel: 'Khu Hành Chính', routesTo: ['lierre-nghien-cuu'], desc: 'Lò đào tạo các thư ký, cố vấn và nhà quản lý đứng sau vận hành nền kinh tế Star Empire.' },
+      { id: 'bouclier-trong-luc', parentId: 'hoc-vien-bouclier', layer: 3, name: 'Thao trường Trọng lực Cao', subtitle: 'Rèn luyện Thể chất Cực hạn', icon: '🏋️', factionId: 'bouclier', danger: 'safe', x: 520, y: 400, zoneLabel: 'Khu Huấn Luyện', routesTo: ['bouclier-thuc-chien'], desc: 'Điều chỉnh trọng lực gấp 3-5 lần bình thường để tôi luyện phản xạ phi công.' },
+      { id: 'bouclier-thuc-chien', parentId: 'hoc-vien-bouclier', layer: 3, name: 'Khoang Phòng thủ Chiến thuật', subtitle: 'Mô phỏng Trận tuyến Thực tế', icon: '🛡️', factionId: 'bouclier', danger: 'safe', x: 1080, y: 400, zoneLabel: 'Khu Chiến Thuật', routesTo: ['bouclier-trong-luc'], desc: 'Sân tập hợp luyện đội hình 5v5 chuẩn bị cho Giải đấu Liên Học viện mùa Thu.' },
+
+      // === LAYER 3: ĐÔ THỊ TẦNG TRÊN & TẦNG DƯỚI ===
+      { id: 'thap-quang-nao', parentId: 'do-thi-tang-tren', layer: 3, name: 'Tháp Truyền thông & Sân khấu Idol', subtitle: 'Livestream · Idol Ảo · Giải trí Mạng', icon: '🎤', factionId: 'dan-thuong', danger: 'safe', x: 500, y: 360, zoneLabel: 'Trung tâm Giải trí', routesTo: ['pho-thuong-mai'], desc: 'Nơi các fan donate hàng triệu tín dụng, dựng bảng quảng cáo hologram khổng lồ cho thần tượng và các giải E-sports cơ giáp.' },
+      { id: 'tap-doan-duoc', parentId: 'do-thi-tang-tren', layer: 3, name: 'Tổng bộ Dược phẩm Ức chế', subtitle: 'Cung ứng Thuốc Ức Chế & Xịt Ngụy Trang', icon: '💊', factionId: 'rousseau', danger: 'safe', x: 1100, y: 360, zoneLabel: 'Khu Thương Mại Y Tế', routesTo: ['pho-thuong-mai'], desc: 'Phân phối thuốc ức chế hợp pháp toàn Đế Quốc, đồng thời vướng vào nhiều tin đồn thu thập mẫu gen ngầm.' },
+      { id: 'pho-thuong-mai', parentId: 'do-thi-tang-tren', layer: 3, name: 'Đại lộ Hologram & Phố Ẩm thực', subtitle: 'Mua sắm · Hẹn hò · Quán Cà phê Thực phẩm Thật', icon: '🥂', factionId: 'dan-thuong', danger: 'safe', x: 800, y: 680, zoneLabel: 'Khu Dân Sinh Cao Cấp', routesTo: ['thap-quang-nao', 'tap-doan-duoc'], desc: 'Tràn ngập ánh sáng rực rỡ, nơi sinh viên đi dạo cuối tuần và giới giàu có thưởng thức thực phẩm sinh học thật 100%.' },
+
+      { id: 'san-dau-sinh-tu', parentId: 'khu-tang-duoi', layer: 3, name: 'Đấu trường Cơ giáp Sinh tử', subtitle: 'Khế ước Miễn trừ · Bảo mật Danh tính Tuyệt đối', icon: '🔥', factionId: 'ngam', danger: 'lawless', x: 780, y: 310, zoneLabel: 'Sàn Đấu Bất Hợp Pháp', routesTo: ['phong-vip-dau-truong', 'cho-den-tang-duoi'], desc: 'Không trọng tài, không giới hạn an toàn. Các đấu sĩ đeo mặt nạ, bóp méo giọng nói và giấu cơ giáp thật để đánh đổi sinh mạng lấy tín dụng.' },
+      { id: 'phong-vip-dau-truong', parentId: 'khu-tang-duoi', layer: 3, name: 'Khán đài VIP Quý tộc', subtitle: 'Cá cược Nghìn tỷ Tín dụng', icon: '🍷', factionId: 'ngam', danger: 'lawless', x: 1180, y: 320, zoneLabel: 'Khu Thượng Lưu Ngầm', routesTo: ['san-dau-sinh-tu'], desc: 'Phía sau lớp kính chống đạn, các quý tộc nhâm nhi rượu vang cổ đại và đặt cược vào những "con chó săn" bên dưới.' },
+      { id: 'cho-den-tang-duoi', parentId: 'khu-tang-duoi', layer: 3, name: 'Chợ Đen Thuốc Ức chế & Linh kiện', subtitle: 'Giao dịch Không dấu vết', icon: '🧪', factionId: 'ngam', danger: 'lawless', x: 410, y: 620, zoneLabel: 'Hẻm Tối Tầng Sâu', routesTo: ['san-dau-sinh-tu', 'pho-neon-lau'], desc: 'Bán thuốc ức chế nồng độ cực mạnh, xịt ngụy trang cao cấp và linh kiện cơ giáp tháo dỡ.' },
+      { id: 'pho-neon-lau', parentId: 'khu-tang-duoi', layer: 3, name: 'Phố Đèn Neon & Quán Lẩu Tổng Hợp', subtitle: 'Góc Ấm áp của Dân Bình dân', icon: '🍲', factionId: 'dan-thuong', danger: 'semi', x: 1050, y: 680, zoneLabel: 'Khu Dân Cư Tầng Dưới', routesTo: ['cho-den-tang-duoi'], desc: 'Mỗi mùa Đông giá rét, dân thường tầng dưới lại tụ tập quanh những quán nướng và lẩu tổng hợp nghi ngút khói.' },
+
+      // === LAYER 2 & 3: TIỀN TUYẾN ===
+      { id: 'ky-ham-de-quoc', parentId: 'tien-tuyen', layer: 2, name: 'Kỳ Hạm Bộ Tư Lệnh Tiền Tuyến', subtitle: 'Trạm Chỉ Huy Hạm Đội Chủ Lực', icon: '🚀', factionId: 'quan-doi', danger: 'semi', x: 390, y: 490, zoneLabel: 'Hạm Đội Đế Quốc', routesTo: ['tien-don-alpha'], desc: 'Pháo đài bay khổng lồ chỉ huy chiến tuyến Vùng Đỏ, trang bị khoang bảo dưỡng cơ giáp cấp S và khu điều trị bạo động tinh thần.' },
+      { id: 'tien-don-alpha', parentId: 'tien-tuyen', layer: 2, name: 'Tiền Đồn Biên Giới Alpha', subtitle: 'Tuyến Phòng Thủ Đầu Tiên', icon: '🗼', factionId: 'quan-doi', danger: 'red', x: 830, y: 330, zoneLabel: 'Vùng Giao Tranh', routesTo: ['ky-ham-de-quoc', 'vuc-tham-trung-sao'], desc: 'Liên tục hứng chịu các đợt tấn công biển người của Trùng tộc cấp thấp và cấp trung.' },
+      { id: 'vuc-tham-trung-sao', parentId: 'tien-tuyen', layer: 2, name: 'Vực Thẳm Trùng Sào', subtitle: 'Vết Nứt Không Gian & Sào Huyệt Trùng Vương', icon: '🕷️', factionId: 'trung-toc', danger: 'red', x: 1260, y: 560, zoneLabel: 'Tâm Bão Trùng Tộc', routesTo: ['tien-don-alpha'], desc: 'Nơi chưa một đội trinh sát nào tiến vào sâu mà còn sống sót trở về. Bầu không khí đặc quánh dịch axit và khí tức tiến hóa rợn người.' },
+
+      { id: 'ky-ham-cau-chi-huy', parentId: 'ky-ham-de-quoc', layer: 3, name: 'Cầu Chỉ Huy Sa Bàn', subtitle: 'Giám sát Chiến trường Toàn Vành đai', icon: '📡', factionId: 'quan-doi', danger: 'semi', x: 500, y: 350, zoneLabel: 'Đầu Não Kỳ Hạm', routesTo: ['ky-ham-khoang-giap', 'ky-ham-benh-xa'], desc: 'Màn hình hologram 360 độ hiển thị từng cụm quân Trùng tộc và tổn thất cơ giáp theo thời gian thực.' },
+      { id: 'ky-ham-khoang-giap', parentId: 'ky-ham-de-quoc', layer: 3, name: 'Khoang Cơ Giáp Hạng S', subtitle: 'Bảo trì Đồng bộ Nơ-ron & Hợp kim Hiếm', icon: '⚙️', factionId: 'quan-doi', danger: 'semi', x: 1100, y: 350, zoneLabel: 'Khoang Vũ Khí', routesTo: ['ky-ham-cau-chi-huy'], desc: 'Nơi sửa chữa các cỗ máy chiến tranh bị ăn mòn bởi dịch axit Trùng tộc.' },
+      { id: 'ky-ham-benh-xa', parentId: 'ky-ham-de-quoc', layer: 3, name: 'Khu Cách Ly & Ổn Định Tinh Thần', subtitle: 'Phòng An Thần & Xử Lý Bạo Động', icon: '💉', factionId: 'quan-doi', danger: 'semi', x: 800, y: 700, zoneLabel: 'Khu Y Tế Tiền Tuyến', routesTo: ['ky-ham-cau-chi-huy'], desc: 'Trang bị lồng kính áp chế pheromone và máy tiêm thuốc an thần khẩn cấp vào tĩnh mạch cổ cho các Alpha kiệt sức.' },
+
+      // === LAYER 2: OTHER PLANETS ===
+      { id: 'tau-giam-sat', parentId: 'hanh-tinh-thuc-tap', layer: 2, name: 'Chiến Hạm Quan Sát Giáo Viên', subtitle: 'Chấm điểm & Cấp cứu Khẩn cấp', icon: '🛸', factionId: 'prenn', danger: 'safe', x: 420, y: 320, zoneLabel: 'Quỹ Đạo Thấp', routesTo: ['khu-rung-mo-phong'], desc: 'Các giảng viên theo dõi đội hình 4-5 học viên thông qua mạng lưới camera quang học.' },
+      { id: 'khu-rung-mo-phong', parentId: 'hanh-tinh-thuc-tap', layer: 2, name: 'Khu Rừng Mô Phỏng Trùng Tộc', subtitle: 'Săn Robot Giả Lập & Tính Điểm Hợp Tác', icon: '🌲', factionId: 'prenn', danger: 'semi', x: 860, y: 490, zoneLabel: 'Khu Khảo Hạch Năm 3', routesTo: ['tau-giam-sat', 'vung-nhieu-song'], desc: 'Địa hình phức tạp dùng để kiểm tra khả năng phối hợp giữa Chỉ Huy, Cơ Giáp, Chế Tạo và Hỗ Trợ.' },
+      { id: 'vung-nhieu-song', parentId: 'hanh-tinh-thuc-tap', layer: 2, name: 'Khe Nứt Nhiễu Tín Hiệu', subtitle: 'Điểm Mù Giám Sát Quang Não', icon: '⚡', factionId: 'trung-toc', danger: 'red', x: 1240, y: 690, zoneLabel: 'Khu Vực Cảnh Báo', routesTo: ['khu-rung-mo-phong'], desc: 'Tín hiệu quang não bị gián đoạn bất thường, tiềm ẩn nguy cơ rò rỉ Trùng tộc thật hoặc kẻ giả dạng trà trộn.' },
+
+      { id: 'dao-tu-nhan', parentId: 'hanh-tinh-nghi-duong', layer: 2, name: 'Quần Đảo Tư Nhân Quý Tộc', subtitle: 'Biệt thự Biển & Tiệc Nghỉ Hè', icon: '🏝️', factionId: 'hoang-that', danger: 'safe', x: 560, y: 420, zoneLabel: 'Khu Nghỉ Dưỡng', routesTo: ['cang-du-thuyen'], desc: 'Nước biển trong vắt phản chiếu bầu trời sao. Nơi tuyệt vời cho những chuyến đi chơi hè tránh xa khói bụi quân trường.' },
+      { id: 'cang-du-thuyen', parentId: 'hanh-tinh-nghi-duong', layer: 2, name: 'Cảng Phi Hành Khí Biển', subtitle: 'Bến Đỗ Du Thuyền Không Gian', icon: '⛵', factionId: 'dan-thuong', danger: 'safe', x: 1060, y: 580, zoneLabel: 'Bến Cảng Du Lịch', routesTo: ['dao-tu-nhan'], desc: 'Đón tiếp các phi hành khí sang trọng từ Đế Tinh.' },
+
+      { id: 'cang-buon-lau', parentId: 've-tinh-vo-phap', layer: 2, name: 'Cảng Không Gian Vô Pháp', subtitle: 'Bến Đỗ Tàu Không Số Hiệu', icon: '🏴‍☠️', factionId: 'ngam', danger: 'lawless', x: 460, y: 400, zoneLabel: 'Vùng Tự Do', routesTo: ['dau-truong-ve-tinh', 'cho-du-lieu-ngam'], desc: 'Mọi tàu buôn lậu và kẻ trốn truy nã đều cập bến tại đây.' },
+      { id: 'dau-truong-ve-tinh', parentId: 've-tinh-vo-phap', layer: 2, name: 'Đấu Trường Sinh Tử Vệ Tinh', subtitle: 'Giải Đấu Ngầm Liên Hành Tinh', icon: '💀', factionId: 'ngam', danger: 'lawless', x: 1080, y: 360, zoneLabel: 'Sàn Đấu Tàn Khốc', routesTo: ['cang-buon-lau'], desc: 'Nơi xác phi công thua cuộc bị thiêu cùng sắt vụn cơ giáp không một dấu vết pháp lý.' },
+      { id: 'cho-du-lieu-ngam', parentId: 've-tinh-vo-phap', layer: 2, name: 'Chợ Đen Dữ Liệu Quang Não', subtitle: 'Hồ Sơ Mật & Mã Độc', icon: '💾', factionId: 'ngam', danger: 'lawless', x: 770, y: 690, zoneLabel: 'Khu Mạng Ngầm', routesTo: ['cang-buon-lau'], desc: 'Mua bán thông tin tình báo quý tộc, công thức thuốc ức chế cấm và dữ liệu gen.' },
+
+      { id: 'mo-hop-kim', parentId: 'vanh-dai-ngoai', layer: 2, name: 'Khu Khai Thác Hợp Kim Lõi', subtitle: 'Nguyên liệu Rèn Cơ Giáp Cấp Cao', icon: '⛏️', factionId: 'quan-doi', danger: 'semi', x: 500, y: 420, zoneLabel: 'Khu Công Nghiệp Nặng', routesTo: ['khu-dan-cu-vanh-dai'], desc: 'Cung cấp kim loại hiếm cho Đế Tinh nhưng điều kiện lao động vô cùng khắc nghiệt.' },
+      { id: 'khu-dan-cu-vanh-dai', parentId: 'vanh-dai-ngoai', layer: 2, name: 'Khu Dân Cư & Căn Cứ Phản Kháng', subtitle: 'Nỗi Oán Hận 5 Năm Cắt Tiếp Tế', icon: '🏚️', factionId: 'vanh-dai', danger: 'lawless', x: 1060, y: 560, zoneLabel: 'Khu Tự Trị Ngầm', routesTo: ['mo-hop-kim'], desc: 'Nơi hình thành lực lượng nổi dậy chống lại sự độc tài của Hoàng thất và Tứ Đại Gia Tộc.' }
+    ],
+    characters: [
+      {
+        id: 'char-henri',
+        name: 'Henri de Valois',
+        alias: 'Thái tử Đế Quốc',
+        age: 23,
+        bodySex: 'Nam',
+        factionId: 'hoang-that',
+        rank: 'Hoàng Thái Tử / Thiếu tướng Cận vệ',
+        dept: 'Hoàng thất & Chính trị',
+        locationId: 'dai-sanh-hoang-gia',
+        avatar: '',
+        diffStatus: 'Đã phân hóa (18 tuổi)',
+        trueCaste: 'Alpha',
+        isDisguised: false,
+        publicCaste: 'Alpha',
+        publicScent: '',
+        scent: 'Gỗ Tuyết Tùng Đông Cứng',
+        morphology: 'Hoàn mỹ không tì vết (Quý tộc / Hiệu ứng thung lũng kỳ lạ)',
+        markStatus: 'Chưa đánh dấu',
+        suppressant: 'Thuốc ức chế Hoàng gia đặc chế',
+        mentalGrade: 'SS',
+        mentalState: 'Căng thẳng / Mệt mỏi',
+        mechaName: 'Aurelia',
+        mechaTier: 'S',
+        mechaSync: 94,
+        spatialItem: 'Khuy măng sét Bạch kim',
+        archetype: 'Trụ cột Kiệt sức (ISTJ/ESTJ)',
+        quirk: 'Mê sưu tầm đồng hồ bỏ túi cơ học cổ đại và hay xoa mi tâm khi nhìn ngân sách hạm đội.',
+        bio: 'Người thừa kế chính thống của Hoàng thất Đế Quốc. Luôn xuất hiện với phong thái uy nghiêm, lịch thiệp và nụ cười chuẩn mực không chê vào đâu được trước truyền thông.',
+        darkCore: 'Chán ghét luật liên hôn xét nghiệm Gen nhưng không thể chối bỏ trách nhiệm. Phía sau cánh cửa đóng kín, ngài đang phải dùng thuốc ức chế nồng độ cao để kìm nén cơn đau đầu do áp lực tinh thần lực.',
+        relationships: [
+          { targetId: 'char-elodie', type: 'Hôn ước / Liên hôn', stage: 1, bioReaction: 'Bình thản xã giao, không có dao động sinh học', note: 'Ứng viên liên hôn do Cục Thẩm định Gen đề xuất nhằm cân bằng quyền lực với Gia tộc Lavigne.' },
+          { targetId: 'char-xavier', type: 'Đồng đội / Đồng minh', stage: 4, bioReaction: 'Áp chế quân đội chuẩn mực', note: 'Tin tưởng tuyệt đối vào năng lực chiến đấu của Xavier ở Tiền tuyến.' }
+        ]
+      },
+      {
+        id: 'char-elodie',
+        name: 'Élodie Lavigne',
+        alias: 'Tiểu thư Lavigne',
+        age: 21,
+        bodySex: 'Nữ',
+        factionId: 'lavigne',
+        rank: 'Học viên Năm 3 / Đội trưởng Sa bàn',
+        dept: 'Khoa Chỉ Huy',
+        locationId: 'prenn-chi-huy',
+        avatar: '',
+        diffStatus: 'Đã phân hóa (18 tuổi)',
+        trueCaste: 'Alpha',
+        isDisguised: false,
+        publicCaste: 'Alpha',
+        publicScent: '',
+        scent: 'Trà Đen Đắng',
+        morphology: 'Tương xứng tiêu chuẩn',
+        markStatus: 'Chưa đánh dấu',
+        suppressant: 'Thuốc ức chế liều cao hợp pháp',
+        mentalGrade: 'S',
+        mentalState: 'Ổn định',
+        mechaName: 'Solstice',
+        mechaTier: 'A',
+        mechaSync: 88,
+        spatialItem: '',
+        archetype: 'Trụ cột Kiệt sức (ISTJ/ESTJ)',
+        quirk: 'Lén giấu serum dưỡng tóc và đồ ăn vặt ngọt trong ngăn kéo bàn làm việc chỉ huy.',
+        bio: 'Ái nữ ưu tú nhất của Gia tộc Lavigne, học viên đứng đầu Khoa Chỉ Huy tại Học viện Prenn. Nổi tiếng lạnh lùng, tính toán sắc bén và giữ khoảng cách lịch thiệp tuyệt đối.',
+        darkCore: 'Kiệt sức kinh niên vì kỳ vọng của gia tộc. Bề ngoài nghiêm khắc nhưng thực chất cực kỳ bao che cho đồng đội cấp dưới nếu họ làm đúng năng lực.',
+        relationships: [
+          { targetId: 'char-henri', type: 'Hôn ước / Liên hôn', stage: 1, bioReaction: 'Giữ khoảng cách lịch sự', note: 'Ứng viên liên hôn chính trị, cả hai đều xem đây là giao dịch thuần túy.' },
+          { targetId: 'char-cecile', type: 'Đồng đội / Đồng minh', stage: 3, bioReaction: 'Không mùi (Beta)', note: 'Thường xuyên nhờ Cécile tinh chỉnh thông số cơ giáp cho tổ đội của mình.' }
+        ]
+      },
+      {
+        id: 'char-theo',
+        name: 'Théo Garnier',
+        alias: 'Iron Hound (Đấu trường Ngầm)',
+        age: 21,
+        bodySex: 'Nam',
+        factionId: 'prenn',
+        rank: 'Học viên Năm 3 / Võ sĩ Ngầm',
+        dept: 'Khoa Cơ Giáp',
+        locationId: 'prenn-co-giap',
+        avatar: '',
+        diffStatus: 'Đã phân hóa (18 tuổi)',
+        trueCaste: 'Omega',
+        isDisguised: true,
+        publicCaste: 'Beta',
+        publicScent: 'Không mùi (Xịt ngụy trang)',
+        scent: 'Sữa Dâu Tây',
+        morphology: 'Omega vai u thịt bắp (2m, sẹo, mùi ngọt)',
+        markStatus: 'Chưa đánh dấu',
+        suppressant: 'Thuốc ức chế chợ đen & Xịt ngụy trang cường độ cao',
+        mentalGrade: 'A',
+        mentalState: 'Ổn định',
+        mechaName: 'Rusty Fang',
+        mechaTier: 'B',
+        mechaSync: 91,
+        spatialItem: '',
+        archetype: 'Cún Vàng Tiên phong (ESFP)',
+        quirk: 'Cao 2m02 mặt đầy sẹo nhưng cười lên rất ngố, cực thích sửa đồ lặt vặt tặng bạn bè.',
+        bio: 'Học viên nổi bật ở Khoa Cơ Giáp nhờ thể hình khổng lồ và lối đánh cận chiến hoang dã. Mọi người đều tin chắc cậu là một Beta đột biến thể chất.',
+        darkCore: 'Nghịch lý tàn nhẫn của tạo hóa: cậu phân hóa thành Omega với mùi Sữa Dâu ngọt lịm. Để theo đuổi giấc mơ phi công và không bị ép gả, cậu phải đánh sinh tử ở Trường đấu Ngầm kiếm tiền mua thuốc ức chế chợ đen.',
+        relationships: [
+          { targetId: 'char-dimitri', type: 'Bí mật / Thao túng', stage: 2, bioReaction: 'Bị áp bức nhẹ khi đứng gần', note: 'Phải mua thuốc ức chế chợ đen chất lượng cao từ đầu mối của Dimitri.' },
+          { targetId: 'char-cecile', type: 'Đồng đội / Đồng minh', stage: 4, bioReaction: 'An tâm tuyệt đối (Beta không mùi)', note: 'Bạn thân cùng sửa cơ giáp; hay sang Khoa Chế Tạo tìm Cécile mỗi khi làm gãy cờ lê.' }
+        ]
+      },
+      {
+        id: 'char-cecile',
+        name: 'Cécile Poirot',
+        alias: 'Thợ máy Bất cần',
+        age: 22,
+        bodySex: 'Nữ',
+        factionId: 'lierre',
+        rank: 'Học viên Trao đổi / Kỹ sư Cơ giáp',
+        dept: 'Khoa Chế Tạo',
+        locationId: 'prenn-che-tao',
+        avatar: '',
+        diffStatus: 'Đã phân hóa (18 tuổi)',
+        trueCaste: 'Beta',
+        isDisguised: false,
+        publicCaste: 'Beta',
+        publicScent: '',
+        scent: 'Không mùi',
+        morphology: 'Tương xứng tiêu chuẩn',
+        markStatus: 'Không có tuyến thể (Beta)',
+        suppressant: 'Không cần sử dụng',
+        mentalGrade: 'C',
+        mentalState: 'Ổn định',
+        mechaName: 'Không có',
+        mechaTier: 'Không có',
+        mechaSync: 45,
+        spatialItem: '',
+        archetype: 'Công chức Chán đời (INTP)',
+        quirk: 'Luôn ngậm kẹo hoặc tuýp dinh dưỡng vị caramel, ngủ gật được ở mọi góc xưởng.',
+        bio: 'Kỹ sư cơ khí xuất thân từ Học viện Lierre sang Prenn trao đổi nghiên cứu. Bất kể đám Alpha có gầm gừ phóng pheromone thế nào, cô vẫn ngáp dài vì không ngửi thấy gì.',
+        darkCore: 'Từng mất anh trai trên Tiền tuyến vì lỗi quá tải lõi cơ giáp cấp thấp. Cô thề sẽ không bao giờ để bất kỳ người bạn nào chết vì hỏng hóc kỹ thuật.',
+        relationships: [
+          { targetId: 'char-theo', type: 'Đồng đội / Đồng minh', stage: 4, bioReaction: 'Không mùi', note: 'Thường xuyên cằn nhằn khi Théo phá hỏng cỗ cơ giáp mới bảo dưỡng, nhưng luôn sửa miễn phí cho cậu.' }
+        ]
+      },
+      {
+        id: 'char-xavier',
+        name: 'Xavier Thibaut',
+        alias: 'Chiến thần Vành đai Đỏ',
+        age: 27,
+        bodySex: 'Nam',
+        factionId: 'quan-doi',
+        rank: 'Thượng tướng Tiên phong',
+        dept: 'Quân đội Tiền tuyến',
+        locationId: 'ky-ham-cau-chi-huy',
+        avatar: '',
+        diffStatus: 'Đã phân hóa (18 tuổi)',
+        trueCaste: 'Alpha',
+        isDisguised: false,
+        publicCaste: 'Alpha',
+        publicScent: '',
+        scent: 'Rượu Rum Ủ Lâu Năm',
+        morphology: 'Tương xứng tiêu chuẩn',
+        markStatus: 'Chưa đánh dấu',
+        suppressant: 'Thuốc tiêm trực tiếp tĩnh mạch cổ (Khẩn cấp)',
+        mentalGrade: 'SSS',
+        mentalState: 'Tiền Bạo động Tinh thần',
+        mechaName: 'Valkyrie Zero',
+        mechaTier: 'S',
+        mechaSync: 99,
+        spatialItem: 'Nhẫn Bạc Khắc Số La Mã',
+        archetype: 'Át chủ bài Đổ vỡ (Broken Ace)',
+        quirk: 'Luôn lau sạch nhẫn áp súc sau mỗi trận đánh và giữ im lặng tuyệt đối khi uống trà.',
+        bio: 'Anh hùng chiến trường giữ vững tuyến phòng thủ Vùng Đỏ suốt 6 năm qua. Kỷ luật sắt, ít nói và cực kỳ tôn trọng không gian tự do của người khác.',
+        darkCore: 'Do lạm dụng đồng bộ nơ-ron quá mức với cơ giáp cấp S, hệ thần kinh của anh đang dần rạn nứt. Anh sợ làm liên lụy người khác nên từ chối mọi đề nghị kết đôi.',
+        relationships: [
+          { targetId: 'char-henri', type: 'Đồng đội / Đồng minh', stage: 4, bioReaction: 'Tôn trọng lẫn nhau', note: 'Cấp dưới tin cậy của Thái tử tại chiến trường.' }
+        ]
+      },
+      {
+        id: 'char-freya',
+        name: 'Freya Lemaitre',
+        alias: 'Hoa khôi Khoa Y',
+        age: 20,
+        bodySex: 'Nữ',
+        factionId: 'prenn',
+        rank: 'Học viên Y tế Năm 2',
+        dept: 'Khoa Hỗ Trợ & Y Tế',
+        locationId: 'prenn-ho-tro',
+        avatar: '',
+        diffStatus: 'Đã phân hóa (18 tuổi)',
+        trueCaste: 'Trùng Tộc Cao Cấp',
+        isDisguised: true,
+        publicCaste: 'Omega',
+        publicScent: 'Hoa Nhài Đêm',
+        scent: 'Hoa Nhài Đêm',
+        morphology: 'Hoàn mỹ không tì vết (Quý tộc / Hiệu ứng thung lũng kỳ lạ)',
+        markStatus: 'Chưa đánh dấu',
+        suppressant: 'Giả lập uống thuốc ức chế định kỳ',
+        mentalGrade: 'S',
+        mentalState: 'Ổn định',
+        mechaName: 'Không có',
+        mechaTier: 'Không có',
+        mechaSync: 0,
+        spatialItem: '',
+        archetype: 'Dịu dàng Phổ quát (ENFJ)',
+        quirk: 'Tần suất chớp mắt chuẩn xác đến từng mili-giây và luôn mỉm cười dịu dàng khi băng bó.',
+        bio: 'Nữ sinh Omega dịu dàng, chăm chỉ của Khoa Hỗ Trợ. Mọi kết quả xét nghiệm máu, nhiệt độ cơ thể và máy quét quang học đều xác nhận cô là con người 100%.',
+        darkCore: '[CẢNH BÁO GM] Trùng tộc Cao cấp xâm nhập hoàn hảo. Không hiểu cảm xúc bi thương của con người — cô từng nhìn chằm chằm một tân binh đang khóc mất người thân với nhịp tim 60 nhịp/phút bình thản tuyệt đối.',
+        relationships: []
+      },
+      {
+        id: 'char-dimitri',
+        name: 'Dimitri Vieux',
+        alias: 'Bóng Ma Chợ Đen',
+        age: 26,
+        bodySex: 'Nam',
+        factionId: 'ngam',
+        rank: 'Ông trùm Môi giới Ngầm',
+        dept: 'Chợ Đen & Trường Đấu',
+        locationId: 'cho-den-tang-duoi',
+        avatar: '',
+        diffStatus: 'Phân hóa muộn (20-25 tuổi)',
+        trueCaste: 'Enigma',
+        isDisguised: true,
+        publicCaste: 'Beta',
+        publicScent: 'Không mùi (Khóa tuyến thể tuyệt đối)',
+        scent: 'Trầm Hương Ngạt Thở',
+        morphology: 'Alpha/Enigma ốm yếu mảnh mai (áp lực cực mạnh)',
+        markStatus: 'Chưa đánh dấu',
+        suppressant: 'Tự điều chế riêng',
+        mentalGrade: 'SSS',
+        mentalState: 'Ổn định',
+        mechaName: 'Nyx',
+        mechaTier: 'S',
+        mechaSync: 92,
+        spatialItem: 'Mặt dây chuyền Đá Obsidian',
+        archetype: 'Sĩ quan Đa nghi (INTJ)',
+        quirk: 'Gầy gò xanh xao, lúc nào cũng khoác áo choàng dày như sắp cảm lạnh.',
+        bio: 'Kẻ cung cấp tin tức và thuốc ức chế chợ đen kín tiếng nhất khu Tầng dưới. Bề ngoài trông yếu ớt đến mức một cơn gió cũng thổi bay.',
+        darkCore: 'Ca Phân hóa muộn hiếm hoi biến anh từ một Beta bình thường thành Enigma huyền thoại. Chỉ cần tháo bỏ áp chế, pheromone của anh có thể buộc cả những Alpha kiêu ngạo nhất phải quỳ xuống.',
+        relationships: [
+          { targetId: 'char-theo', type: 'Bí mật / Thao túng', stage: 2, bioReaction: 'Áp chế tự nhiên khiến Théo luôn cảnh giác', note: 'Bán thuốc ức chế cao cấp cho Théo và biết một phần bí mật của cậu.' }
+        ]
+      }
+    ]
+  };
+}
+
+let world = loadWorld();
+
+function loadWorld() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.locations && parsed.factions && parsed.characters) return parsed;
+    }
+  } catch (e) { console.error(e); }
+  return getDefaultData();
+}
+
+function saveWorld() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(world));
+  } catch (e) {
+    showToast('⚠️ Bộ nhớ trình duyệt gần đầy! Hãy xuất file JSON để sao lưu.', true);
+  }
+}
+
+/* =========================================================================
+   2. GLOBAL STATE & HELPERS
+========================================================================= */
+let gmMode = false;
+let currentLayerParentId = null; // null = Layer 1 Galaxy
+let selectedLocId = null;
+let addLocMode = false;
+
+let cam = { x: 40, y: 20, scale: 0.72 };
+let isPanning = false;
+let panStart = { x: 0, y: 0 };
+let dragMoved = false;
+
+let editingCharId = null;
+let formTempAvatar = '';
+let formTempRels = [];
+let editingLocId = null;
+let pendingLocCoords = { x: 800, y: 500 };
+let editingFactionId = null;
+
+// Relationship graph positions
+let relNodePositions = {};
+
+function esc(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function getFaction(id) {
+  return world.factions.find(f => f.id === id) || { id: 'none', name: 'Độc lập', icon: '✦', color: '#94a3b8' };
+}
+
+function getLoc(id) {
+  return world.locations.find(l => l.id === id) || null;
+}
+
+function getLocPathString(locId) {
+  const parts = [];
+  let cur = getLoc(locId);
+  let guard = 0;
+  while (cur && guard < 6) {
+    parts.unshift(cur.name);
+    cur = cur.parentId ? getLoc(cur.parentId) : null;
+    guard++;
+  }
+  return parts.length ? parts.join(' › ') : 'Chưa gán vị trí';
+}
+
+function getVisibleCaste(char) {
+  if (gmMode) return char.trueCaste;
+  if (char.isDisguised && char.publicCaste) return char.publicCaste;
+  if (char.trueCaste === 'Trùng Tộc Cao Cấp' || char.trueCaste === 'Trùng Vương') return char.publicCaste || 'Beta';
+  return char.trueCaste;
+}
+
+function getVisibleScent(char) {
+  if (gmMode) return char.scent || 'Không mùi';
+  if (char.isDisguised) return char.publicScent || 'Không mùi (Ngụy trang)';
+  return char.scent || 'Không mùi';
+}
+
+function getCasteBadgeClass(caste) {
+  if (caste === 'Enigma') return 'caste-Enigma';
+  if (caste === 'Alpha') return 'caste-Alpha';
+  if (caste === 'Beta') return 'caste-Beta';
+  if (caste === 'Omega') return 'caste-Omega';
+  if (caste && caste.includes('Trùng')) return 'caste-Zerg';
+  return 'caste-None';
+}
+
+function getCasteRingColor(caste) {
+  if (caste === 'Enigma') return '#f5c542';
+  if (caste === 'Alpha') return '#ef4444';
+  if (caste === 'Beta') return '#14b8a6';
+  if (caste === 'Omega') return '#f472b6';
+  if (caste && caste.includes('Trùng')) return '#b84dff';
+  return '#94a3b8';
+}
+
+function getDangerInfo(danger) {
+  switch (danger) {
+    case 'safe': return { label: 'An toàn Tuyệt đối', cls: 'tag-safe', color: '#10b981' };
+    case 'semi': return { label: 'Bán An toàn', cls: 'tag-semi', color: '#f59e0b' };
+    case 'lawless': return { label: 'Vô pháp / Khu Ngầm', cls: 'tag-lawless', color: '#f97316' };
+    case 'red': return { label: 'Vùng Đỏ Trùng Tộc', cls: 'tag-red', color: '#ff3358' };
+    default: return { label: 'Chưa xác định', cls: 'tag-safe', color: '#38bdf8' };
+  }
+}
+
+function getInitials(name) {
+  if (!name) return '?';
+  const parts = name.trim().split(/\s+/);
+  return parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+}
+
+function renderAvatarHTML(char, cls = 'mini-avatar') {
+  const caste = getVisibleCaste(char);
+  const ring = getCasteRingColor(caste);
+  if (char.avatar) {
+    return `<div class="${cls}" style="border-color:${ring};"><img src="${esc(char.avatar)}" alt=""></div>`;
+  }
+  return `<div class="${cls}" style="border-color:${ring}; color:${ring};">${esc(getInitials(char.name))}</div>`;
+}
+
+// Get all descendant location IDs of a node (including self)
+function getSubtreeLocIds(locId) {
+  const ids = [locId];
+  const queue = [locId];
+  while (queue.length) {
+    const pid = queue.shift();
+    world.locations.filter(l => l.parentId === pid).forEach(child => {
+      ids.push(child.id);
+      queue.push(child.id);
+    });
+  }
+  return ids;
+}
+
+function getCharsInNodeAndSub(locId) {
+  const validIds = new Set(getSubtreeLocIds(locId));
+  return world.characters.filter(c => validIds.has(c.locationId));
+}
+
+function getCharsDirectAtNode(locId) {
+  return world.characters.filter(c => c.locationId === locId);
+}
+
+/* =========================================================================
+   3. TOP NAVIGATION & VIEW SWITCHING
+========================================================================= */
+function switchView(viewName) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+  document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+
+  if (viewName === 'map') { renderMap(); renderTree(); renderSidebarChars(); }
+  if (viewName === 'roster') { populateSelectFilters(); renderRoster(); }
+  if (viewName === 'relations') { renderRelGraph(); }
+  if (viewName === 'factions') { renderFactions(); }
+}
+
+function toggleGmMode() {
+  gmMode = !gmMode;
+  const btn = document.getElementById('btn-gm-toggle');
+  if (gmMode) {
+    btn.classList.add('btn-gm-active');
+    btn.innerHTML = '👁️ Chế độ GM (Toàn tri)';
+    showToast('Đã bật Chế độ GM: Hiển thị thân phận thật, Trùng tộc ngụy trang & bí mật!');
+  } else {
+    btn.classList.remove('btn-gm-active');
+    btn.innerHTML = '👁️ Công khai';
+    showToast('Đã bật Chế độ Công khai: Bảo mật thông tin ngụy trang.');
+  }
+  renderMap();
+  renderSidebarChars();
+  if (selectedLocId) openDrawer(selectedLocId);
+  if (document.getElementById('view-roster').classList.contains('active')) renderRoster();
+  if (document.getElementById('view-relations').classList.contains('active')) renderRelGraph();
+}
+
+function updateChronosHUD() {
+  const c = world.chronos;
+  const shortPhase = c.phase.split(' ')[0];
+  document.getElementById('hud-chronos').textContent = `Ngày ${c.day} · ${c.season} · ${shortPhase}`;
+  const f = FORTUNE_TABLE[c.fortune];
+  document.getElementById('hud-fortune').textContent = f ? `🎲 ${f.label}` : '🎲 1D10';
+}
+
+/* =========================================================================
+   4. MULTI-LAYER INTERACTIVE MAP ENGINE
+========================================================================= */
+function initMapEvents() {
+  const vp = document.getElementById('map-viewport');
+
+  vp.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.map-node') || e.target.closest('.map-hud-top') || e.target.closest('.map-hud-bottom')) return;
+    if (addLocMode) {
+      const rect = vp.getBoundingClientRect();
+      const stageX = Math.round((e.clientX - rect.left - cam.x) / cam.scale);
+      const stageY = Math.round((e.clientY - rect.top - cam.y) / cam.scale);
+      pendingLocCoords = {
+        x: Math.max(80, Math.min(1520, stageX)),
+        y: Math.max(80, Math.min(920, stageY))
+      };
+      toggleAddLocMode(false);
+      openLocModal(null);
+      return;
+    }
+    isPanning = true;
+    dragMoved = false;
+    vp.classList.add('grabbing');
+    panStart = { x: e.clientX - cam.x, y: e.clientY - cam.y };
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isPanning) return;
+    dragMoved = true;
+    cam.x = e.clientX - panStart.x;
+    cam.y = e.clientY - panStart.y;
+    applyCamera();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (isPanning) {
+      isPanning = false;
+      vp.classList.remove('grabbing');
+    }
+  });
+
+  vp.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = vp.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    const newScale = Math.max(0.35, Math.min(2.2, cam.scale * factor));
+    cam.x = mx - ((mx - cam.x) / cam.scale) * newScale;
+    cam.y = my - ((my - cam.y) / cam.scale) * newScale;
+    cam.scale = newScale;
+    applyCamera();
+  }, { passive: false });
+}
+
+function applyCamera() {
+  document.getElementById('map-stage').style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.scale})`;
+}
+
+function zoomMap(factor) {
+  const vp = document.getElementById('map-viewport');
+  const cx = vp.clientWidth / 2;
+  const cy = vp.clientHeight / 2;
+  const newScale = Math.max(0.35, Math.min(2.2, cam.scale * factor));
+  cam.x = cx - ((cx - cam.x) / cam.scale) * newScale;
+  cam.y = cy - ((cy - cam.y) / cam.scale) * newScale;
+  cam.scale = newScale;
+  applyCamera();
+}
+
+function resetCamera() {
+  const vp = document.getElementById('map-viewport');
+  const scaleX = (vp.clientWidth - 60) / 1600;
+  const scaleY = (vp.clientHeight - 80) / 1000;
+  cam.scale = Math.max(0.45, Math.min(1.05, Math.min(scaleX, scaleY)));
+  cam.x = (vp.clientWidth - 1600 * cam.scale) / 2;
+  cam.y = (vp.clientHeight - 1000 * cam.scale) / 2;
+  applyCamera();
+}
+
+function toggleSidebar() {
+  document.getElementById('map-sidebar').classList.toggle('collapsed');
+}
+
+function toggleAddLocMode(force) {
+  addLocMode = (typeof force === 'boolean') ? force : !addLocMode;
+  const vp = document.getElementById('map-viewport');
+  const btn = document.getElementById('btn-add-loc-mode');
+  if (addLocMode) {
+    vp.classList.add('adding-pin');
+    btn.classList.add('btn-gold');
+    btn.textContent = '🎯 Nhấp lên bản đồ để đặt Địa danh... (Hủy)';
+    showToast('Nhấp vào bất kỳ điểm nào trên bản đồ hiện tại để đặt địa danh mới!');
+  } else {
+    vp.classList.remove('adding-pin');
+    btn.classList.remove('btn-gold');
+    btn.textContent = '📍+ Thêm Địa danh ở Tầng này';
+  }
+}
+
+function navigateToLayer(parentId) {
+  currentLayerParentId = parentId;
+  selectedLocId = null;
+  closeDrawer();
+  renderBreadcrumbs();
+  renderMap();
+  renderTree();
+  resetCamera();
+}
+
+function renderBreadcrumbs() {
+  const bar = document.getElementById('map-breadcrumbs');
+  const chain = [];
+  let cur = currentLayerParentId ? getLoc(currentLayerParentId) : null;
+  let guard = 0;
+  while (cur && guard < 5) {
+    chain.unshift(cur);
+    cur = cur.parentId ? getLoc(cur.parentId) : null;
+    guard++;
+  }
+  let html = `<button class="crumb-btn ${!currentLayerParentId ? 'current' : ''}" onclick="navigateToLayer(null)">🌌 Tinh Đồ Thiên Hà (Tầng 1)</button>`;
+  chain.forEach((loc, idx) => {
+    const isLast = idx === chain.length - 1;
+    html += `<span class="crumb-sep">›</span>`;
+    html += `<button class="crumb-btn ${isLast ? 'current' : ''}" onclick="navigateToLayer('${esc(loc.id)}')">${esc(loc.icon)} ${esc(loc.name)} (Tầng ${loc.layer + 1})</button>`;
+  });
+  bar.innerHTML = html;
+}
+
+function renderTree() {
+  const container = document.getElementById('map-tree-list');
+  const l1 = world.locations.filter(l => !l.parentId);
+  let html = '';
+
+  const renderNodeTree = (loc, depth) => {
+    const count = getCharsInNodeAndSub(loc.id).length;
+    const isActive = (currentLayerParentId === loc.id || selectedLocId === loc.id);
+    const children = world.locations.filter(c => c.parentId === loc.id);
+    html += `<div class="tree-item tree-indent-${depth} ${isActive ? 'active' : ''}" onclick="onTreeClick('${esc(loc.id)}')">
+      <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(loc.icon)} ${esc(loc.name)}</span>
+      ${count > 0 ? `<span class="badge-count">${count}</span>` : ''}
+    </div>`;
+    children.forEach(ch => renderNodeTree(ch, Math.min(3, depth + 1)));
+  };
+
+  l1.forEach(loc => renderNodeTree(loc, 1));
+  container.innerHTML = html;
+}
+
+function onTreeClick(locId) {
+  const loc = getLoc(locId);
+  if (!loc) return;
+  const hasChildren = world.locations.some(l => l.parentId === locId);
+  if (loc.parentId !== currentLayerParentId) {
+    currentLayerParentId = loc.parentId;
+    renderBreadcrumbs();
+  }
+  renderMap();
+  openDrawer(locId);
+  // Center camera gently if needed, or just highlight
+  if (hasChildren && loc.layer === 1) {
+    // Let user click "Đi sâu" in drawer or double-click node
+  }
+}
+
+function renderSidebarChars() {
+  const list = document.getElementById('sidebar-chars');
+  const q = (document.getElementById('sidebar-char-search').value || '').toLowerCase().trim();
+  const filtered = world.characters.filter(c => {
+    return !q || c.name.toLowerCase().includes(q) || (c.alias && c.alias.toLowerCase().includes(q)) || getLocPathString(c.locationId).toLowerCase().includes(q);
+  });
+  document.getElementById('sidebar-char-count').textContent = filtered.length;
+
+  list.innerHTML = filtered.map(c => {
+    const caste = getVisibleCaste(c);
+    const loc = getLoc(c.locationId);
+    return `
+      <div class="drag-char-card" draggable="true" ondragstart="onCharDragStart(event, '${esc(c.id)}')" onclick="focusCharacterOnMap('${esc(c.id)}')">
+        ${renderAvatarHTML(c, 'mini-avatar')}
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(c.name)}</div>
+          <div style="font-size:10.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            <span class="tag ${getCasteBadgeClass(caste)}" style="padding:0 5px; font-size:9.5px;">${esc(caste)}</span>
+            ${loc ? esc(loc.name) : 'Chưa đặt'}
+          </div>
+        </div>
+        <button class="btn btn-sm" style="padding:3px 6px;" onclick="event.stopPropagation(); openDossier('${esc(c.id)}')" title="Xem Hồ sơ">🪪</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function focusCharacterOnMap(charId) {
+  const char = world.characters.find(c => c.id === charId);
+  if (!char || !char.locationId) { openDossier(charId); return; }
+  const loc = getLoc(char.locationId);
+  if (!loc) return;
+  currentLayerParentId = loc.parentId;
+  renderBreadcrumbs();
+  renderMap();
+  openDrawer(loc.id);
+}
+
+function onCharDragStart(e, charId) {
+  e.dataTransfer.setData('text/plain', charId);
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function renderMap() {
+  const svg = document.getElementById('map-svg');
+  const layer = document.getElementById('map-nodes-layer');
+  const factionFilter = document.getElementById('map-faction-filter').value;
+  const showChars = document.getElementById('toggle-show-chars').checked;
+  const dragNodeMode = document.getElementById('toggle-drag-nodes').checked;
+
+  const nodes = world.locations.filter(l => (l.parentId || null) === currentLayerParentId);
+  const parentLoc = currentLayerParentId ? getLoc(currentLayerParentId) : null;
+
+  // 1. Render SVG Background Grid / Orbits / Routes
+  let svgHTML = `<defs>
+    <pattern id="grid-pat" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="safe-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(16,185,129,0.12)"/><stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <radialGradient id="red-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,51,88,0.18)"/><stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>`;
+
+  if (!currentLayerParentId) {
+    // Galactic Backdrop
+    svgHTML += `<rect width="1600" height="1000" fill="url(#grid-pat)"/>`;
+    svgHTML += `<circle cx="740" cy="490" r="340" fill="url(#safe-glow)" stroke="rgba(16,185,129,0.22)" stroke-dasharray="10 8" stroke-width="1.5"/>`;
+    svgHTML += `<text x="740" y="170" text-anchor="middle" fill="rgba(52,211,153,0.45)" font-size="13" font-family="monospace" letter-spacing="3">VÙNG LÕI AN TOÀN ĐẾ QUỐC</text>`;
+    svgHTML += `<circle cx="1380" cy="470" r="280" fill="url(#red-glow)" stroke="rgba(255,51,88,0.28)" stroke-dasharray="6 6" stroke-width="1.5"/>`;
+    svgHTML += `<text x="1350" y="215" text-anchor="middle" fill="rgba(255,107,133,0.55)" font-size="13" font-family="monospace" letter-spacing="2">TIỀN TUYẾN VÙNG ĐỎ</text>`;
+    // Decorative stars
+    for (let i = 0; i < 65; i++) {
+      const sx = ((i * 257) % 1560) + 20;
+      const sy = ((i * 193) % 960) + 20;
+      const sr = (i % 3 === 0) ? 1.8 : 1;
+      svgHTML += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="rgba(226,232,240,${0.18 + (i % 5)*0.08})"/>`;
+    }
+  } else {
+    // Blueprint / Architectural Backdrop
+    svgHTML += `<rect width="1600" height="1000" fill="url(#grid-pat)"/>`;
+    svgHTML += `<rect x="40" y="40" width="1520" height="920" rx="20" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="2" stroke-dasharray="14 8"/>`;
+    if (parentLoc) {
+      svgHTML += `<text x="70" y="82" fill="rgba(56,189,248,0.35)" font-size="16" font-family="monospace" font-weight="bold" letter-spacing="3">QUANG NÃO CHIẾN LƯỢC // ${esc(parentLoc.name.toUpperCase())}</text>`;
+    }
+  }
+
+  // Draw Routes between nodes on same layer
+  const drawnPairs = new Set();
+  nodes.forEach(n => {
+    (n.routesTo || []).forEach(targetId => {
+      const target = nodes.find(x => x.id === targetId);
+      if (!target) return;
+      const key = [n.id, target.id].sort().join('--');
+      if (drawnPairs.has(key)) return;
+      drawnPairs.add(key);
+      const isDangerRoute = (n.danger === 'red' || target.danger === 'red');
+      svgHTML += `<line x1="${n.x}" y1="${n.y}" x2="${target.x}" y2="${target.y}" class="${isDangerRoute ? 'hyperlane-danger' : 'hyperlane'}" />`;
+    });
+  });
+
+  svg.innerHTML = svgHTML;
+
+  // 2. Render Nodes
+  layer.innerHTML = '';
+  nodes.forEach(loc => {
+    const fac = getFaction(loc.factionId);
+    const dangerInfo = getDangerInfo(loc.danger);
+    const subNodesCount = world.locations.filter(x => x.parentId === loc.id).length;
+    const totalChars = getCharsInNodeAndSub(loc.id);
+    const directChars = getCharsDirectAtNode(loc.id);
+    const isFilteredOut = factionFilter && loc.factionId !== factionFilter && !totalChars.some(c => c.factionId === factionFilter);
+
+    const el = document.createElement('div');
+    const shapeCls = loc.layer === 1 ? 'layer-planet' : (loc.layer === 3 ? 'layer-facility' : '');
+    el.className = `map-node ${shapeCls} ${selectedLocId === loc.id ? 'selected' : ''}`;
+    el.style.left = loc.x + 'px';
+    el.style.top = loc.y + 'px';
+    if (isFilteredOut) el.style.opacity = '0.28';
+
+    let clusterHTML = '';
+    if (showChars && totalChars.length > 0) {
+      const visibleList = totalChars.slice(0, 4);
+      clusterHTML = `<div class="node-char-cluster" title="${totalChars.length} nhân vật tại đây">
+        ${visibleList.map(c => {
+          const ring = getCasteRingColor(getVisibleCaste(c));
+          return `<div class="cluster-pic" style="border-color:${ring};">${c.avatar ? `<img src="${esc(c.avatar)}">` : esc(getInitials(c.name))}</div>`;
+        }).join('')}
+        ${totalChars.length > 4 ? `<span class="cluster-more">+${totalChars.length - 4}</span>` : ''}
+      </div>`;
+    }
+
+    el.innerHTML = `
+      <div class="node-ring">
+        <div class="node-aura" style="width:${loc.layer === 1 ? 105 : 78}px; height:${loc.layer === 1 ? 105 : 78}px; background:radial-gradient(circle, ${dangerInfo.color}, transparent 70%);"></div>
+        <div class="node-core" style="border-color:${fac.color}; box-shadow:0 0 18px ${fac.color}55;">
+          <span>${esc(loc.icon || '📍')}</span>
+          ${subNodesCount > 0 ? `<span class="node-sub-badge" title="Có ${subNodesCount} khu vực bên trong">⬡ ${subNodesCount}</span>` : ''}
+        </div>
+      </div>
+      <div class="node-label-box" style="border-color:${fac.color}66;">
+        <div class="node-title">${esc(loc.name)}</div>
+        <div class="node-sub">${esc(fac.icon)} ${esc(fac.name)}</div>
+      </div>
+      ${clusterHTML}
+    `;
+
+    // Drag & Drop Character onto Node
+    el.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      el.classList.add('drop-hover');
+    });
+    el.addEventListener('dragleave', () => el.classList.remove('drop-hover'));
+    el.addEventListener('drop', (e) => {
+      e.preventDefault();
+      el.classList.remove('drop-hover');
+      const charId = e.dataTransfer.getData('text/plain');
+      moveCharacterToLoc(charId, loc.id);
+    });
+
+    // Drag Node Layout Mode OR Click/Double-Click
+    el.addEventListener('mousedown', (e) => {
+      if (!dragNodeMode) return;
+      e.stopPropagation();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = loc.x;
+      const origY = loc.y;
+      let moved = false;
+
+      const onMove = (ev) => {
+        moved = true;
+        loc.x = Math.round(Math.max(60, Math.min(1540, origX + (ev.clientX - startX) / cam.scale)));
+        loc.y = Math.round(Math.max(60, Math.min(940, origY + (ev.clientY - startY) / cam.scale)));
+        el.style.left = loc.x + 'px';
+        el.style.top = loc.y + 'px';
+      };
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        if (moved) { saveWorld(); renderMap(); }
+      };
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dragMoved) return;
+      openDrawer(loc.id);
+    });
+
+    el.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      const hasSub = world.locations.some(x => x.parentId === loc.id);
+      if (hasSub || loc.layer < 3) {
+        navigateToLayer(loc.id);
+      }
+    });
+
+    layer.appendChild(el);
+  });
+}
+
+function moveCharacterToLoc(charId, locId) {
+  const char = world.characters.find(c => c.id === charId);
+  const loc = getLoc(locId);
+  if (!char || !loc) return;
+  char.locationId = loc.id;
+  saveWorld();
+  renderMap();
+  renderSidebarChars();
+  renderTree();
+  if (selectedLocId === locId) openDrawer(locId);
+  showToast(`📍 Đã điều chuyển ${char.name} đến [${loc.name}]`);
+}
+
+/* =========================================================================
+   5. RIGHT LOCATION DRAWER
+========================================================================= */
+function openDrawer(locId) {
+  const loc = getLoc(locId);
+  if (!loc) return;
+  selectedLocId = locId;
+  renderMap();
+
+  const drawer = document.getElementById('location-drawer');
+  drawer.classList.remove('hidden');
+
+  const fac = getFaction(loc.factionId);
+  const danger = getDangerInfo(loc.danger);
+  const children = world.locations.filter(l => l.parentId === loc.id);
+  const directChars = getCharsDirectAtNode(loc.id);
+  const allSubChars = getCharsInNodeAndSub(loc.id).filter(c => c.locationId !== loc.id);
+
+  document.getElementById('drawer-layer-label').textContent = `TẦNG ${loc.layer} // ${loc.zoneLabel || 'KHU VỰC'}`;
+  document.getElementById('drawer-loc-name').textContent = `${loc.icon || '📍'} ${loc.name}`;
+  document.getElementById('drawer-loc-sub').textContent = loc.subtitle || '';
+
+  const body = document.getElementById('drawer-body');
+  const availableToMove = world.characters.filter(c => c.locationId !== loc.id);
+
+  body.innerHTML = `
+    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+      <span class="tag ${danger.cls}">${danger.label}</span>
+      <span class="tag" style="background:${fac.color}22; color:${fac.color}; border-color:${fac.color}66;">${esc(fac.icon)} ${esc(fac.name)}</span>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      ${(children.length > 0 || loc.layer < 3) ? `
+        <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="navigateToLayer('${esc(loc.id)}')">
+          🔍 Đi sâu vào Bản đồ Tầng ${loc.layer + 1} (${children.length} khu vực)
+        </button>` : ''}
+      <button class="btn" onclick="openLocModal('${esc(loc.id)}')" title="Sửa địa danh này">✏️ Sửa</button>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">Tình báo & Mô tả Khu vực</div>
+      <p style="font-size:12.5px; color:var(--text-main); line-height:1.55;">${esc(loc.desc || 'Chưa có dữ liệu mô tả.')}</p>
+    </div>
+
+    ${children.length > 0 ? `
+      <div class="info-box">
+        <div class="info-label">Các Khu vực Trực thuộc (${children.length})</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          ${children.map(ch => {
+            const cnt = getCharsInNodeAndSub(ch.id).length;
+            return `<button class="btn btn-sm" onclick="navigateToLayer('${esc(loc.id)}'); setTimeout(()=>openDrawer('${esc(ch.id)}'), 40)">
+              ${esc(ch.icon)} ${esc(ch.name)} ${cnt ? `<span style="color:var(--cyan-glow)">(${cnt})</span>` : ''}
+            </button>`;
+          }).join('')}
+        </div>
+      </div>` : ''}
+
+    <div class="info-box">
+      <div class="info-label">
+        <span>👥 Nhân vật tại đây (${directChars.length})</span>
+        <button class="btn btn-sm btn-primary" onclick="openCharEditor(null, '${esc(loc.id)}')">➕ Tạo mới ở đây</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <select id="drawer-move-select" style="flex:1; font-size:11.5px;">
+          <option value="">-- Điều chuyển nhân vật có sẵn tới đây --</option>
+          ${availableToMove.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(getVisibleCaste(c))})</option>`).join('')}
+        </select>
+        <button class="btn btn-sm btn-gold" onclick="const v = document.getElementById('drawer-move-select').value; if(v) moveCharacterToLoc(v, '${esc(loc.id)}')">Đặt vào</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        ${directChars.length === 0 ? `<div style="font-size:12px; color:var(--text-dim); text-align:center; padding:8px;">Chưa có nhân vật nào đóng trực tiếp tại đây.</div>` : ''}
+        ${directChars.map(c => renderDrawerCharCard(c)).join('')}
+      </div>
+    </div>
+
+    ${allSubChars.length > 0 ? `
+      <div class="info-box">
+        <div class="info-label"><span>📍 Đang ở các Phân khu bên trong (${allSubChars.length})</span></div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${allSubChars.map(c => renderDrawerCharCard(c, true)).join('')}
+        </div>
+      </div>` : ''}
+  `;
+}
+
+function renderDrawerCharCard(c, showSubLoc = false) {
+  const caste = getVisibleCaste(c);
+  const fac = getFaction(c.factionId);
+  const subLoc = showSubLoc ? getLoc(c.locationId) : null;
+  return `
+    <div class="char-row-card">
+      ${renderAvatarHTML(c, 'mini-avatar')}
+      <div style="min-width:0; flex:1;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <strong style="font-size:12.5px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(c.name)}</strong>
+          <span class="tag ${getCasteBadgeClass(caste)}" style="padding:1px 5px; font-size:9.5px;">${esc(caste)}</span>
+        </div>
+        <div style="font-size:11px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          ${esc(fac.icon)} ${esc(c.rank || fac.name)}
+        </div>
+        ${subLoc ? `<div style="font-size:10px; color:var(--cyan);">↳ ${esc(subLoc.name)}</div>` : ''}
+      </div>
+      <button class="btn btn-sm" onclick="openDossier('${esc(c.id)}')" title="Xem Hồ sơ chi tiết">🪪</button>
+      <button class="btn btn-sm" onclick="openCharEditor('${esc(c.id)}')" title="Chỉnh sửa">✏️</button>
+    </div>
+  `;
+}
+
+function closeDrawer() {
+  selectedLocId = null;
+  document.getElementById('location-drawer').classList.add('hidden');
+  renderMap();
+}
+
+/* =========================================================================
+   6. CHARACTER ROSTER VIEW
+========================================================================= */
+function populateSelectFilters() {
+  const facOpts = `<option value="">Tất cả Thế lực</option>` + world.factions.map(f => `<option value="${esc(f.id)}">${esc(f.icon)} ${esc(f.name)}</option>`).join('');
+  document.getElementById('map-faction-filter').innerHTML = facOpts;
+  document.getElementById('roster-filter-faction').innerHTML = facOpts;
+
+  const locOpts = `<option value="">Tất cả Vị trí</option>` + world.locations.map(l => `<option value="${esc(l.id)}">${'— '.repeat(l.layer - 1)}${esc(l.icon)} ${esc(l.name)}</option>`).join('');
+  document.getElementById('roster-filter-loc').innerHTML = locOpts;
+}
+
+function renderRoster() {
+  const q = (document.getElementById('roster-search').value || '').toLowerCase().trim();
+  const facF = document.getElementById('roster-filter-faction').value;
+  const casteF = document.getElementById('roster-filter-caste').value;
+  const locF = document.getElementById('roster-filter-loc').value;
+
+  const list = world.characters.filter(c => {
+    const visCaste = getVisibleCaste(c);
+    const visScent = getVisibleScent(c);
+    if (facF && c.factionId !== facF) return false;
+    if (casteF && visCaste !== casteF && (!gmMode || c.trueCaste !== casteF)) return false;
+    if (locF && c.locationId !== locF) return false;
+    if (q) {
+      const hay = `${c.name} ${c.alias || ''} ${c.rank || ''} ${visScent} ${c.mechaName || ''} ${c.dept || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('roster-total').textContent = list.length;
+  const grid = document.getElementById('roster-grid');
+  grid.innerHTML = list.map(c => {
+    const fac = getFaction(c.factionId);
+    const visCaste = getVisibleCaste(c);
+    const visScent = getVisibleScent(c);
+    const loc = getLoc(c.locationId);
+    const disguiseNotice = (gmMode && c.isDisguised) ? `<span class="tag caste-Zerg" style="font-size:9.5px;">🎭 Đang ngụy trang: ${esc(c.publicCaste)}</span>` : '';
+
+    return `
+      <div class="roster-card">
+        <div class="roster-card-top">
+          ${renderAvatarHTML(c, 'avatar-lg')}
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div style="font-size:15px; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(c.name)}</div>
+              <span class="tag ${getCasteBadgeClass(visCaste)}">${esc(visCaste)}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--cyan); margin-top:2px;">${esc(c.rank || 'Công dân Đế Quốc')}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${esc(fac.icon)} ${esc(fac.name)} · ${esc(c.age)} tuổi</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          ${disguiseNotice}
+          <span class="tag" style="background:rgba(56,189,248,0.1); color:var(--text-main); border-color:var(--border-dim);">🌸 Mùi: ${esc(visScent)}</span>
+          <span class="tag" style="background:rgba(245,197,66,0.1); color:var(--gold); border-color:rgba(245,197,66,0.3);">⚡ Tinh thần: ${esc(c.mentalGrade)}</span>
+          ${c.mechaTier && c.mechaTier !== 'Không có' ? `<span class="tag" style="background:rgba(16,185,129,0.1); color:#34d399; border-color:rgba(16,185,129,0.3);">🤖 ${esc(c.mechaName || 'Cơ giáp')} (${esc(c.mechaTier)})</span>` : ''}
+        </div>
+
+        <div style="font-size:11.5px; color:var(--text-muted); background:rgba(5,10,22,0.65); padding:7px 9px; border-radius:6px; border:1px solid rgba(255,255,255,0.06);">
+          📍 <strong>Vị trí:</strong> ${loc ? esc(getLocPathString(loc.id)) : 'Chưa gán'}
+        </div>
+
+        <div style="display:flex; gap:6px; margin-top:auto;">
+          <button class="btn btn-primary btn-sm" style="flex:1; justify-content:center;" onclick="openDossier('${esc(c.id)}')">🪪 Xem Hồ sơ</button>
+          <button class="btn btn-sm" onclick="openCharEditor('${esc(c.id)}')">✏️ Sửa</button>
+          <button class="btn btn-sm" onclick="switchView('map'); focusCharacterOnMap('${esc(c.id)}')" title="Định vị trên Bản đồ">🗺️</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================================
+   7. CHARACTER DOSSIER VIEWER MODAL
+========================================================================= */
+function openDossier(charId) {
+  const c = world.characters.find(x => x.id === charId);
+  if (!c) return;
+
+  const fac = getFaction(c.factionId);
+  const visCaste = getVisibleCaste(c);
+  const visScent = getVisibleScent(c);
+  const locPath = getLocPathString(c.locationId);
+
+  document.getElementById('dossier-title').textContent = c.name + (c.alias ? ` (${c.alias})` : '');
+  document.getElementById('dossier-subtitle').textContent = `${fac.icon} ${fac.name} · ${c.rank || ''} · ${c.dept || ''}`;
+  document.getElementById('dossier-btn-edit').onclick = () => { closeModal('modal-dossier'); openCharEditor(c.id); };
+
+  const relsHTML = (c.relationships || []).map(r => {
+    const target = world.characters.find(x => x.id === r.targetId);
+    if (!target) return '';
+    if (!gmMode && r.type.includes('Bí mật')) return '';
+    const stageLabels = ['', 'GĐ 1: Lịch thiệp Xa cách', 'GĐ 2: Dò xét & Thử thách', 'GĐ 3: Giằng xé & Kéo đẩy', 'GĐ 4: Thói quen & Đồng minh', 'GĐ 5: Tri kỷ Trăm năm'];
+    return `
+      <div class="char-row-card" style="cursor:pointer;" onclick="openDossier('${esc(target.id)}')">
+        ${renderAvatarHTML(target, 'mini-avatar')}
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong style="color:#fff; font-size:12.5px;">${esc(target.name)}</strong>
+            <span class="tag" style="background:rgba(56,189,248,0.16); color:var(--cyan);">${esc(r.type)}</span>
+            ${r.stage > 0 ? `<span class="tag caste-Omega">${stageLabels[r.stage] || ''}</span>` : ''}
+          </div>
+          ${r.bioReaction ? `<div style="font-size:11px; color:#f9a8d4; margin-top:2px;">🧬 Phản ứng sinh học: ${esc(r.bioReaction)}</div>` : ''}
+          ${r.note ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${esc(r.note)}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('dossier-body').innerHTML = `
+    <div class="dossier-layout">
+      <div>
+        <div class="avatar-uploader" style="border-style:solid; border-color:${getCasteRingColor(visCaste)};">
+          ${c.avatar ? `<img src="${esc(c.avatar)}">` : `<span style="font-size:48px; font-weight:800; color:${getCasteRingColor(visCaste)};">${esc(getInitials(c.name))}</span>`}
+        </div>
+        <div class="info-box" style="margin-top:10px;">
+          <div class="info-label">Thông số Sinh lý EABO</div>
+          <div class="stat-row"><span>Giới tính EABO:</span><strong class="tag ${getCasteBadgeClass(visCaste)}">${esc(visCaste)}</strong></div>
+          ${(gmMode && c.isDisguised) ? `<div class="stat-row"><span>Vỏ bọc công khai:</span><strong style="color:#e9b3ff;">${esc(c.publicCaste)}</strong></div>` : ''}
+          <div class="stat-row"><span>Phân hóa:</span><strong>${esc(c.diffStatus)}</strong></div>
+          <div class="stat-row"><span>Hình thể:</span><strong>${esc(c.bodySex)} · ${esc(c.age)}t</strong></div>
+          <div class="stat-row"><span>Mùi Pheromone:</span><strong style="color:var(--pink); text-align:right;">${esc(visScent)}</strong></div>
+          <div class="stat-row"><span>Tuyến thể:</span><strong style="text-align:right;">${esc(c.markStatus)}</strong></div>
+          <div class="stat-row"><span>Thuốc ức chế:</span><strong style="text-align:right;">${esc(c.suppressant || 'Không')}</strong></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="info-box">
+          <div class="info-label">📍 Vị trí & Tổ chức</div>
+          <div style="font-size:12.5px; margin-bottom:4px;"><strong>Đang đóng tại:</strong> <span style="color:var(--cyan-glow);">${esc(locPath)}</span></div>
+          <div style="font-size:12px; color:var(--text-muted);"><strong>Nghịch lý / Hình thái:</strong> ${esc(c.morphology)}</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">⚡ Tinh thần lực & Cơ giáp</div>
+          <div class="form-grid" style="gap:8px; font-size:12.5px;">
+            <div>Tinh thần lực: <strong style="color:var(--gold); font-size:14px;">Cấp ${esc(c.mentalGrade)}</strong> (${esc(c.mentalState)})</div>
+            <div>Cơ giáp: <strong>${esc(c.mechaName || 'Không')}</strong> — Hạng <strong style="color:var(--cyan);">${esc(c.mechaTier)}</strong></div>
+            <div>Đồng bộ Nơ-ron: <strong>${c.mechaSync}%</strong></div>
+            <div>Áp súc Không gian: <strong>${esc(c.spatialItem || 'Không có')}</strong></div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">🧠 Tâm lý & Tiểu sử</div>
+          <div style="font-size:12px; margin-bottom:6px;">
+            <span class="tag" style="background:rgba(56,189,248,0.14); color:var(--cyan);">${esc(c.archetype)}</span>
+            ${c.quirk ? `<span style="color:var(--text-muted); margin-left:6px;"><em>Thói quen: ${esc(c.quirk)}</em></span>` : ''}
+          </div>
+          <p style="font-size:12.5px; line-height:1.55; color:var(--text-main);">${esc(c.bio || 'Chưa có tiểu sử.')}</p>
+          <div style="margin-top:8px; padding:8px 10px; border-radius:6px; background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.3); font-size:12px;">
+            <strong style="color:#d8b4fe;">🔒 Bí mật / Cốt lõi ẩn giấu:</strong>
+            <div style="margin-top:3px; color:${gmMode ? '#f3e8ff' : 'var(--text-dim)'};">
+              ${gmMode ? esc(c.darkCore || 'Không có bí mật.') : '[DỮ LIỆU BỊ MÃ HÓA — Bật Chế độ GM ở góc trên bên phải để soi bí mật]'}
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-label">🕸️ Mối quan hệ (${(c.relationships || []).length})</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${relsHTML || '<div style="font-size:12px; color:var(--text-dim);">Chưa thiết lập liên kết quan hệ với nhân vật nào.</div>'}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal-dossier').classList.add('open');
+}
+
+/* =========================================================================
+   8. CHARACTER EDITOR MODAL (4-TAB STUDIO + IMAGE COMPRESSOR)
+========================================================================= */
+function switchCharTab(idx, btn) {
+  document.querySelectorAll('#modal-char .sub-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.char-tab-pane').forEach((p, i) => {
+    p.style.display = (i === idx) ? 'block' : 'none';
+  });
+}
+
+function openCharEditor(charId = null, presetLocId = null) {
+  editingCharId = charId;
+  const isNew = !charId;
+  const char = isNew ? null : world.characters.find(c => c.id === charId);
+
+  document.getElementById('char-modal-title').textContent = isNew ? '➕ Khởi tạo Hồ sơ Nhân vật Mới' : `✏️ Chỉnh sửa Hồ sơ: ${char.name}`;
+  document.getElementById('btn-delete-char').style.display = isNew ? 'none' : 'inline-flex';
+
+  // Populate Faction & Location Dropdowns
+  document.getElementById('f-faction').innerHTML = world.factions.map(f => `<option value="${esc(f.id)}">${esc(f.icon)} ${esc(f.name)}</option>`).join('');
+  document.getElementById('f-location').innerHTML = `<option value="">-- Chưa đặt vị trí --</option>` +
+    world.locations.map(l => `<option value="${esc(l.id)}">${'— '.repeat(l.layer - 1)}${esc(l.icon)} ${esc(l.name)}</option>`).join('');
+
+  // Reset Tab to 0
+  switchCharTab(0, document.querySelector('#modal-char .sub-tab'));
+
+  if (isNew) {
+    formTempAvatar = '';
+    formTempRels = [];
+    document.getElementById('char-avatar-url').value = '';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-alias').value = '';
+    document.getElementById('f-age').value = 20;
+    document.getElementById('f-bodySex').value = 'Nam';
+    document.getElementById('f-faction').value = 'prenn';
+    document.getElementById('f-rank').value = '';
+    document.getElementById('f-dept').value = 'Khoa Cơ Giáp';
+    document.getElementById('f-location').value = presetLocId || selectedLocId || 'prenn-co-giap';
+
+    document.getElementById('f-diffStatus').value = 'Đã phân hóa (18 tuổi)';
+    document.getElementById('f-trueCaste').value = 'Alpha';
+    document.getElementById('f-isDisguised').checked = false;
+    document.getElementById('f-publicCaste').value = 'Beta';
+    document.getElementById('f-publicScent').value = '';
+    document.getElementById('f-scent').value = '';
+    document.getElementById('f-morphology').value = 'Tương xứng tiêu chuẩn';
+    document.getElementById('f-markStatus').value = 'Chưa đánh dấu';
+    document.getElementById('f-suppressant').value = 'Thuốc ức chế hợp pháp';
+
+    document.getElementById('f-mentalGrade').value = 'A';
+    document.getElementById('f-mentalState').value = 'Ổn định';
+    document.getElementById('f-mechaName').value = '';
+    document.getElementById('f-mechaTier').value = 'B';
+    document.getElementById('f-mechaSync').value = 80;
+    document.getElementById('f-spatialItem').value = '';
+
+    document.getElementById('f-archetype').value = 'Trụ cột Kiệt sức (ISTJ/ESTJ)';
+    document.getElementById('f-quirk').value = '';
+    document.getElementById('f-bio').value = '';
+    document.getElementById('f-darkCore').value = '';
+  } else {
+    formTempAvatar = char.avatar || '';
+    formTempRels = JSON.parse(JSON.stringify(char.relationships || []));
+    document.getElementById('char-avatar-url').value = (char.avatar && !char.avatar.startsWith('data:')) ? char.avatar : '';
+    document.getElementById('f-name').value = char.name || '';
+    document.getElementById('f-alias').value = char.alias || '';
+    document.getElementById('f-age').value = char.age || 20;
+    document.getElementById('f-bodySex').value = char.bodySex || 'Nam';
+    document.getElementById('f-faction').value = char.factionId || 'prenn';
+    document.getElementById('f-rank').value = char.rank || '';
+    document.getElementById('f-dept').value = char.dept || 'Không thuộc Học viện';
+    document.getElementById('f-location').value = char.locationId || '';
+
+    document.getElementById('f-diffStatus').value = char.diffStatus || 'Đã phân hóa (18 tuổi)';
+    document.getElementById('f-trueCaste').value = char.trueCaste || 'Alpha';
+    document.getElementById('f-isDisguised').checked = !!char.isDisguised;
+    document.getElementById('f-publicCaste').value = char.publicCaste || 'Beta';
+    document.getElementById('f-publicScent').value = char.publicScent || '';
+    document.getElementById('f-scent').value = char.scent || '';
+    document.getElementById('f-morphology').value = char.morphology || 'Tương xứng tiêu chuẩn';
+    document.getElementById('f-markStatus').value = char.markStatus || 'Chưa đánh dấu';
+    document.getElementById('f-suppressant').value = char.suppressant || '';
+
+    document.getElementById('f-mentalGrade').value = char.mentalGrade || 'C';
+    document.getElementById('f-mentalState').value = char.mentalState || 'Ổn định';
+    document.getElementById('f-mechaName').value = char.mechaName || '';
+    document.getElementById('f-mechaTier').value = char.mechaTier || 'Không có';
+    document.getElementById('f-mechaSync').value = char.mechaSync ?? 75;
+    document.getElementById('f-spatialItem').value = char.spatialItem || '';
+
+    document.getElementById('f-archetype').value = char.archetype || 'Trụ cột Kiệt sức (ISTJ/ESTJ)';
+    document.getElementById('f-quirk').value = char.quirk || '';
+    document.getElementById('f-bio').value = char.bio || '';
+    document.getElementById('f-darkCore').value = char.darkCore || '';
+  }
+
+  updateAvatarPreviewBox();
+  toggleDisguiseFields();
+  checkScentDuplicate();
+  checkMechaSynergy();
+  populateRelTargetSelect();
+  renderFormRelList();
+
+  document.getElementById('modal-char').classList.add('open');
+}
+
+function updateAvatarPreviewBox() {
+  const box = document.getElementById('char-avatar-preview');
+  if (formTempAvatar) {
+    box.innerHTML = `<img src="${esc(formTempAvatar)}">`;
+  } else {
+    box.innerHTML = `<span style="font-size:36px; color:var(--text-dim);">👤</span>`;
+  }
+}
+Citatio
